@@ -6,3 +6,7 @@
 2026-11-27 | Climat des affaires 95 en novembre | Insee IR n°276, 20/11/2026 | gauge, ticker, calendar | photos Unsplash : uAE9TIp9gGU, U1bHWKGPXQU, B6UBNzI5SKg
 2026-11-28 | Consommation des ménages en biens stable en octobre (0,0 %) | Insee IR n°293, 27/11/2026 | figure, balance, receipt | photos Unsplash : 1Pgq9ZpIatI, PQmXUxmfR44, adCT4qOQeY4
 2026-11-28 | Prix des logements anciens -1,2 % sur un an (T3 2026) | Insee IR n°284 (indices Notaires-Insee), 24/11/2026 | arrow_down, ranking, bars | photos Unsplash : U8Ygo0wNNZI, iBY4OatZaSM, 0juktkOTkpU
+2026-11-29 | Livret A : -2,62 Md€ en octobre, -9,54 Md€ depuis janvier | Caisse des dépôts, communiqué 24/11/2026 | carrousel | line, stat3 | photos Unsplash : YfCtHVSyiTI, blwOTf6fFAk
+2026-11-29 | S&P maintient A+ pour la France, perspective négative | S&P via Reuters/Boursorama, 27/11/2026 | carrousel | icon, calendar | photos Unsplash : uREibJ6RUfQ, zrt4STghFIE
+2026-11-29 | Assurance vie : 16,8 Md€ de versements en octobre | France Assureurs, 26/11/2026 | story | donut | photos Unsplash : CZf2ApUZcoA
+2026-11-29 | Prix de production de l'industrie +9,6 % sur un an (octobre) | Insee (via Reuters/AA), 26/11/2026 | story | thermo | photos Unsplash : kMbw8P0kGkM
