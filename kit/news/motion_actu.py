@@ -3,7 +3,7 @@ Même direction artistique que news_post.py (bleu nuit, or, photo assombrie, log
 chiffres qui comptent, barres qui poussent, mots qui arrivent un par un, cartes qui glissent au rythme de la voix,
 volets dorés entre les scènes, particules, égaliseur calé sur la voix.
 usage: python3 motion_actu.py spec.json out.mp4
-spec = {"date_txt", "intro_audio", "outro_audio",
+spec = {"date_txt", "intro_audio" (optionnel : sans lui, pas de couverture, on démarre sur la 1re actu), "outro_audio",
         "scenes": [{"audio", "say" (texte lu, sert à caler les puces), "kicker", "photo", "dark", "credit",
                     "visual_spec": {...}, "title", "facts": [3], "cues": [3 débuts de phrase de "say"], "source"}]}
 """
@@ -406,7 +406,8 @@ def card_frame(P, t, D, T, env):
 # ---------- montage ----------
 def main(spec_path, out):
     spec = json.load(open(spec_path)); scenes = spec["scenes"]; n = len(scenes)
-    auds = [spec["intro_audio"]] + [s["audio"] for s in scenes] + [spec["outro_audio"]]
+    has_intro = bool(spec.get("intro_audio"))   # sans intro_audio : pas de couverture, la vidéo démarre sur la 1re actu
+    auds = ([spec["intro_audio"]] if has_intro else []) + [s["audio"] for s in scenes] + [spec["outro_audio"]]
     ad = [dur(a) for a in auds]; durs = [LEAD + x + GAP for x in ad]; durs[-1] += 0.8; total = sum(durs)
     starts = np.cumsum([0] + durs[:-1]); inputs, filt = [], []
     for i, (a, st) in enumerate(zip(auds, starts)):
@@ -419,7 +420,8 @@ def main(spec_path, out):
     env = np.array([np.sqrt(np.mean(x[i * hop:(i + 2) * hop] ** 2)) if (i + 2) * hop < len(x) else 0 for i in range(nfr)])
     env = np.clip(env / (np.percentile(env, 95) + 1e-6), 0, 1.2); env = np.convolve(env, [0.25, 0.5, 0.25], "same")
     LOGO = make_logo()
-    segs = [("card", build_card("intro", spec, n))] + [("scene", build_scene(s, k, n, ad[k + 1])) for k, s in enumerate(scenes)] + [("card", build_card("outro", spec, n))]
+    o = 1 if has_intro else 0
+    segs = ([("card", build_card("intro", spec, n))] if has_intro else []) + [("scene", build_scene(s, k, n, ad[k + o])) for k, s in enumerate(scenes)] + [("card", build_card("outro", spec, n))]
     if out == "--stills":
         return segs, durs, env, LOGO
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
