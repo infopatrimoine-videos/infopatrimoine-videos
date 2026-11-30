@@ -10,3 +10,7 @@
 2026-11-29 | S&P maintient A+ pour la France, perspective négative | S&P via Reuters/Boursorama, 27/11/2026 | carrousel | icon, calendar | photos Unsplash : uREibJ6RUfQ, zrt4STghFIE
 2026-11-29 | Assurance vie : 16,8 Md€ de versements en octobre | France Assureurs, 26/11/2026 | story | donut | photos Unsplash : CZf2ApUZcoA
 2026-11-29 | Prix de production de l'industrie +9,6 % sur un an (octobre) | Insee (via Reuters/AA), 26/11/2026 | story | thermo | photos Unsplash : kMbw8P0kGkM
+2026-11-30 | Sanofi va acquérir Insmed (37,6 Md€ / 41 Md$) | Sanofi, communiqué 24/11/2026 | carrousel | figure, timeline | photos Unsplash : fKC9eWRnlGY, t8PrBszEMps
+2026-11-30 | Dette publique T2 2026 : Grèce 140,8 %, France 119,1 % du PIB | Eurostat, Euro indicators 21/10/2026 | carrousel | ranking, versus | photos Unsplash : QEqZDccvsPE, hWZNnAfcghE
+2026-11-30 | BYD en négociations exclusives pour l'usine de Hambach | BYD, communiqué 24/11/2026 | story | quote | photos Unsplash : _tXpT0WORrQ
+2026-11-30 | Préavis de grève CGT-FO à Roissy et Orly du 17 au 20/12 | tract CGT-FO relayé par l'AFP, 27-29/11/2026 | story | receipt | photos Unsplash : eN4GTn2lx3w
