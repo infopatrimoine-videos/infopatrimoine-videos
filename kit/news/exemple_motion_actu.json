@@ -1,0 +1,203 @@
+{
+ "date_txt": "Lundi 30 novembre 2026",
+ "n_infos": 6,
+ "intro_audio": "/home/claude/video/a/0.mp3",
+ "outro_audio": "/home/claude/video/a/7.mp3",
+ "scenes": [
+  {
+   "audio": "/home/claude/video/a/1.mp3",
+   "photo": "/home/claude/photos/recession.jpg",
+   "dark": 0.6,
+   "credit": "Photo : Chris Linnett / Unsplash",
+   "visual_spec": {
+    "visual": "figure",
+    "value": "−0,2 %",
+    "unit": "PIB au 3e trimestre",
+    "label": "après 0,0 % au 2e trimestre"
+   },
+   "title": "Le PIB français recule de 0,2 % au 3e trimestre",
+   "facts": [
+    "PIB : −0,2 % au 3e trimestre",
+    "Après 0,0 % au 2e trimestre",
+    "Acquis de croissance 2026 : 0,1 %"
+   ],
+   "source": "Source : Insee, Informations rapides n° 292 (27/11/2026)",
+   "say": "Un : l'économie française recule. Selon l'Insee, le PIB a baissé de zéro virgule deux pour cent au troisième trimestre, après une stagnation au printemps. Une responsable de l'Insee le reconnaît : on peut parler de récession. Et pour 2026, l'acquis de croissance n'est que de zéro virgule un pour cent.",
+   "kicker": "Croissance",
+   "cues": [
+    "le PIB a baissé",
+    "après une stagnation",
+    "Et pour 2026"
+   ]
+  },
+  {
+   "audio": "/home/claude/video/a/2.mp3",
+   "photo": "/home/claude/photos/dette1.jpg",
+   "dark": 0.66,
+   "credit": "Photo : Javier Quiroga / Unsplash",
+   "visual_spec": {
+    "visual": "ranking",
+    "items": [
+     [
+      "Grèce",
+      140.8,
+      "140,8 %"
+     ],
+     [
+      "Italie",
+      139.9,
+      "139,9 %"
+     ],
+     [
+      "France",
+      119.1,
+      "119,1 %"
+     ],
+     [
+      "Belgique",
+      110.2,
+      "110,2 %"
+     ],
+     [
+      "Espagne",
+      101.4,
+      "101,4 %"
+     ]
+    ],
+    "hi": 2
+   },
+   "title": "Dette publique : la France 3e de l'UE",
+   "facts": [
+    "France : 119,1 % du PIB fin juin 2026",
+    "Un an plus tôt : 115,4 %",
+    "Grèce : −11,2 points en un an"
+   ],
+   "source": "Source : Eurostat, Euro indicators (21/10/2026)",
+   "say": "Deux : la dette. D'après Eurostat, la dette publique française atteignait cent dix-neuf virgule un pour cent du PIB fin juin, contre cent quinze virgule quatre un an plus tôt. Seules la Grèce et l'Italie font plus. La Grèce, elle, a réduit la sienne de onze points en un an.",
+   "kicker": "Dette publique",
+   "cues": [
+    "la dette publique française",
+    "contre cent quinze",
+    "La Grèce, elle"
+   ]
+  },
+  {
+   "audio": "/home/claude/video/a/3.mp3",
+   "photo": "/home/claude/photos/sanofi1.jpg",
+   "dark": 0.7,
+   "credit": "Photo : Akram Huseyn / Unsplash",
+   "visual_spec": {
+    "visual": "figure",
+    "value": "37,6",
+    "unit": "milliards d'euros",
+    "label": "soit environ 41 Md$"
+   },
+   "title": "Sanofi va racheter l'américain Insmed",
+   "facts": [
+    "175 $ par action, payés en numéraire",
+    "Financé par dette et trésorerie",
+    "Finalisation visée : 1er semestre 2027"
+   ],
+   "source": "Source : Sanofi, communiqué de presse (24/11/2026)",
+   "say": "Trois : Sanofi sort le chéquier. Le groupe va racheter l'américain Insmed pour environ quarante et un milliards de dollars, soit trente-sept virgule six milliards d'euros. Le rachat devrait être finalisé au premier semestre 2027.",
+   "kicker": "Pharma",
+   "cues": [
+    "pour environ",
+    "soit trente",
+    "Le rachat devrait"
+   ]
+  },
+  {
+   "audio": "/home/claude/video/a/4.mp3",
+   "photo": "/home/claude/photos/thales.jpg",
+   "dark": 0.5,
+   "credit": "Photo : Valentin Bolder / Unsplash",
+   "visual_spec": {
+    "visual": "donut",
+    "frac": 0.516,
+    "value": "51,6 %",
+    "label": "du capital\nde Lumibird"
+   },
+   "title": "Thales veut prendre le contrôle de Lumibird",
+   "facts": [
+    "Prix proposé : 30,10 € par action",
+    "Prime de 24,7 % (cours moyen 1 mois)",
+    "Finalisation visée : fin du 2e trim. 2027"
+   ],
+   "source": "Source : Thales et Lumibird, communiqué (27/11/2026)",
+   "say": "Quatre : Thales entre en négociations exclusives pour prendre cinquante et un virgule six pour cent de Lumibird, le spécialiste français des lasers. L'offre valorise l'action à trente euros dix, soit une prime de près de vingt-cinq pour cent. Objectif : bâtir une plateforme européenne de la photonique.",
+   "kicker": "Défense",
+   "cues": [
+    "L'offre valorise",
+    "soit une prime",
+    "Objectif"
+   ]
+  },
+  {
+   "audio": "/home/claude/video/a/5.mp3",
+   "photo": "/home/claude/photos/byd.jpg",
+   "dark": 0.5,
+   "credit": "Photo : José Pinto / Unsplash",
+   "visual_spec": {
+    "visual": "quote",
+    "text": "BYD a engagé des négociations exclusives en vue d'acquérir l'usine de Hambach",
+    "who": "BYD, communiqué du 24/11/2026"
+   },
+   "title": "BYD veut reprendre l'usine de Hambach, en Moselle",
+   "facts": [
+    "Négociations exclusives avec Ineos Automotive",
+    "Objectif affiché : préserver les emplois locaux",
+    "Opération soumise à la consultation du personnel"
+   ],
+   "source": "Source : BYD, communiqué (24/11/2026)",
+   "say": "Cinq : l'automobile. Le chinois BYD a engagé des négociations exclusives avec Ineos pour reprendre l'usine de Hambach, en Moselle. Objectif affiché : préserver les emplois locaux. Le projet doit encore passer devant les représentants du personnel.",
+   "kicker": "Automobile",
+   "cues": [
+    "avec Ineos",
+    "Objectif affiché",
+    "Le projet doit"
+   ]
+  },
+  {
+   "audio": "/home/claude/video/a/6.mp3",
+   "photo": "/home/claude/photos/adp.jpg",
+   "dark": 0.62,
+   "credit": "Photo : Benjamin Chambon / Unsplash",
+   "visual_spec": {
+    "visual": "receipt",
+    "rows": [
+     [
+      "Indemnité transport",
+      "+20 %"
+     ],
+     [
+      "Prime carburant",
+      "1 000 €"
+     ],
+     [
+      "Postes vacants",
+      "pourvus"
+     ]
+    ],
+    "total": [
+     "Grève",
+     "17-20/12"
+    ]
+   },
+   "title": "Préavis de grève à Roissy et Orly avant Noël",
+   "facts": [
+    "Préavis CGT et FO chez Aéroports de Paris",
+    "Du 17/12 à 5 h au 20/12 à minuit",
+    "+20 % d'indemnité, prime de 1 000 €"
+   ],
+   "source": "Source : tract CGT-FO relayé par l'AFP (29/11/2026)",
+   "say": "Six : attention aux départs en vacances. La CGT et FO ont déposé un préavis de grève à Roissy et Orly, du 17 au 20 décembre. Ils réclament notamment vingt pour cent de plus sur l'indemnité de transport, et une prime carburant de mille euros.",
+   "kicker": "Transport aérien",
+   "cues": [
+    "La CGT",
+    "du 17",
+    "Ils réclament"
+   ]
+  }
+ ]
+}
