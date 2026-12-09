@@ -1,0 +1,75 @@
+{
+ "slides": [
+  {
+   "visual": "icon",
+   "icon": "house",
+   "value": "3,66 %",
+   "title": "Crédit immobilier : le taux moyen atteint 3,66 % en novembre. Combien ça te coûte vraiment ?",
+   "photo": "/home/claude/photos/cle.jpg",
+   "dark": 0.55,
+   "credit": "Photo : Amol Tyagi / Unsplash"
+  },
+  {
+   "visual": "timeline",
+   "items": [
+    [
+     "3,12 %",
+     "nov.\n2025"
+    ],
+    [
+     "3,40 %",
+     "sept.\n2026"
+    ],
+    [
+     "3,48 %",
+     "oct.\n2026"
+    ],
+    [
+     "3,66 %",
+     "nov.\n2026"
+    ]
+   ],
+   "hi": -1,
+   "title": "En un an, le taux moyen est passé de 3,12 % à 3,66 %, selon l'Observatoire Crédit Logement/CSA"
+  },
+  {
+   "visual": "versus",
+   "left": [
+    "961 €",
+    "par mois\nà 3,12 %"
+   ],
+   "right": [
+    "1 018 €",
+    "par mois\nà 3,66 %"
+   ],
+   "title": "Pour 200 000 € empruntés sur 25 ans, la mensualité grimpe de 58 € par mois (hors assurance)"
+  },
+  {
+   "visual": "balance",
+   "left": [
+    "88 286 €",
+    "d'intérêts\nà 3,12 %"
+   ],
+   "right": [
+    "105 547 €",
+    "d'intérêts\nà 3,66 %"
+   ],
+   "tilt": 0.45,
+   "title": "Sur toute la durée du prêt, c'est 17 261 € d'intérêts en plus pour le même logement"
+  },
+  {
+   "visual": "donut",
+   "frac": 0.35,
+   "value": "35 %",
+   "label": "de tes revenus, au maximum",
+   "title": "La règle des banques (HCSF) : ta mensualité ne doit pas dépasser 35 % de tes revenus, assurance comprise"
+  },
+  {
+   "visual": "figure",
+   "value": "2 910 €",
+   "unit": "",
+   "label": "de revenus nets par mois, au minimum",
+   "title": "À 3,66 %, ce prêt demande au moins 2 910 € de revenus par mois, contre 2 746 € il y a un an (hors assurance)"
+  }
+ ]
+}

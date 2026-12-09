@@ -1,0 +1,84 @@
+{
+ "slides": [
+  {
+   "visual": "figure",
+   "value": "1,7 %",
+   "unit": "",
+   "label": "taux du Livret A depuis le 1er août",
+   "title": "Ton Livret A rapporte 1,7 %. Mais ton épargne gagne-t-elle vraiment de la valeur ?",
+   "photo": "/home/claude/photos/tirelire.jpg",
+   "dark": 0.6,
+   "credit": "Photo : Konstantin Evdokimov / Unsplash"
+  },
+  {
+   "visual": "thermo",
+   "frac": 0.7,
+   "value": "2,9 %",
+   "label": "hausse des prix\nsur un an",
+   "title": "Pendant ce temps, les prix ont augmenté de 2,9 % sur un an en novembre, selon une première estimation de l'Insee"
+  },
+  {
+   "visual": "versus",
+   "left": [
+    "1,7 %",
+    "taux affiché"
+   ],
+   "right": [
+    "−1,2 pt",
+    "taux réel\n(1,7 − 2,9)"
+   ],
+   "title": "Le vrai rendement, c'est le taux affiché moins l'inflation : on l'appelle le taux réel"
+  },
+  {
+   "visual": "receipt",
+   "rows": [
+    [
+     "Dépôt",
+     "10 000 €"
+    ],
+    [
+     "Intérêts à 1,7 %",
+     "+170 €"
+    ],
+    [
+     "Solde après 1 an",
+     "10 170 €"
+    ],
+    [
+     "En euros d'il y a 1 an",
+     "9 883 €"
+    ]
+   ],
+   "total": [
+    "Pouvoir d'achat",
+    "−117 €"
+   ],
+   "title": "Exemple sur 10 000 € : le solde monte, mais avec 2,9 % d'inflation tu peux acheter environ 117 € de moins"
+  },
+  {
+   "visual": "stat3",
+   "items": [
+    [
+     "0 €",
+     "d'impôt sur les intérêts\nni prélèvements sociaux"
+    ],
+    [
+     "22 950 €",
+     "plafond de dépôt\nhors intérêts"
+    ],
+    [
+     "2,5 %",
+     "taux du LEP\nsous conditions de revenus"
+    ]
+   ],
+   "title": "Le Livret A reste utile pour l'épargne de précaution : disponible, garanti et sans impôt"
+  },
+  {
+   "visual": "calendar",
+   "day": "1er",
+   "month": "février",
+   "label": "prochaine révision du taux",
+   "title": "Son taux est revu le 1er février et le 1er août. Enregistre ce post pour comparer à la prochaine révision"
+  }
+ ]
+}

@@ -1,0 +1,109 @@
+{
+ "slides": [
+  {
+   "visual": "figure",
+   "value": "69 405 €",
+   "unit": "",
+   "label": "après 30 ans à 100 € par mois",
+   "title": "100 € par mois pendant 30 ans : combien tu aurais au bout ? Tout se joue sur les intérêts composés",
+   "photo": "/home/claude/photos/plante.jpg",
+   "dark": 0.62,
+   "credit": "Photo : micheile henderson / Unsplash"
+  },
+  {
+   "visual": "versus",
+   "left": [
+    "100 €",
+    "placés à 4 %"
+   ],
+   "right": [
+    "104 €",
+    "qui rapportent\nà leur tour"
+   ],
+   "title": "Le principe : chaque année, tes intérêts rapportent eux aussi des intérêts. C'est l'effet boule de neige"
+  },
+  {
+   "visual": "line",
+   "values": [
+    0,
+    3818,
+    8122,
+    12974,
+    18444,
+    24609,
+    31559,
+    39394,
+    48226,
+    58182,
+    69405
+   ],
+   "labels": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "15 ans",
+    "",
+    "",
+    "",
+    "",
+    "30 ans"
+   ],
+   "value_txt": "69 405 €",
+   "title": "Avec 100 € par mois et un rendement hypothétique de 4 % par an, la courbe accélère avec le temps"
+  },
+  {
+   "visual": "donut",
+   "frac": 0.48,
+   "value": "48 %",
+   "label": "du capital final\nvient des intérêts",
+   "title": "Au bout de 30 ans : 36 000 € versés et 33 405 € d'intérêts, presque la moitié du total"
+  },
+  {
+   "visual": "ranking",
+   "items": [
+    [
+     "à 1,7 %",
+     46919,
+     "46 919 €"
+    ],
+    [
+     "à 3 %",
+     58274,
+     "58 274 €"
+    ],
+    [
+     "à 4 %",
+     69405,
+     "69 405 €"
+    ],
+    [
+     "à 5 %",
+     83226,
+     "83 226 €"
+    ]
+   ],
+   "hi": 2,
+   "title": "Le taux change tout : sur 30 ans, l'écart entre 1,7 % et 5 % dépasse 36 000 €"
+  },
+  {
+   "visual": "stat3",
+   "items": [
+    [
+     "14 725 €",
+     "sur 10 ans\n12 000 € versés"
+    ],
+    [
+     "36 677 €",
+     "sur 20 ans\n24 000 € versés"
+    ],
+    [
+     "69 405 €",
+     "sur 30 ans\n36 000 € versés"
+    ]
+   ],
+   "title": "Ton meilleur allié, c'est le temps. Calcul indicatif : un rendement n'est jamais garanti"
+  }
+ ]
+}
