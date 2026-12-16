@@ -224,6 +224,8 @@ def icon(img, name, cx, cy, s):
             dd.ellipse([X(-0.66), Y(-0.4), X(0.66), Y(0.95)], fill=c)
     if name in ICON_EXTRA:
         draw = lambda dd, col: icon_extra(dd, name, cx, cy, s, col + (255,))
+    if name in ICON_DUO:   # pictos bicolores or + blanc (16/12, demande de Tomas : moins répétitif)
+        draw = lambda dd, col: icon_duo(dd, name, cx, cy, s, col + (255,))
     _gold_glow(img, lambda dd: draw(dd, GOLD), 40, 0.8)
     draw(ImageDraw.Draw(img), GOLD)
 
@@ -464,6 +466,70 @@ def icon_extra(dd, name, cx, cy, s, c):
         dd.rounded_rectangle([X(-0.86), Y(-0.44), X(0.86), Y(0.44)], int(s * 0.06) * S, outline=N, width=4 * S)
         dd.ellipse([X(-0.3), Y(-0.3), X(0.3), Y(0.3)], outline=N, width=5 * S)
         dd.text((X(0), Y(0)), "€", font=F("XB", int(s * 0.42) * S), fill=N, anchor="mm")
+
+ICON_DUO = ("chart", "wallet", "calculator", "document", "family", "building", "fuel", "card", "cart2", "gift")
+def icon_duo(dd, name, cx, cy, s, c):
+    """pictogrammes bicolores : formes principales en or (c), détails en blanc."""
+    X = lambda v: (cx + v * s) * S; Y = lambda v: (cy + v * s) * S
+    Wt = WHITE + (255,); N = NAVY0 + (255,); lw = lambda k: max(2, int(s * k)) * S
+    if name == "chart":              # graphique en barres + courbe montante
+        dd.line([X(-1), Y(0.9), X(1), Y(0.9)], fill=Wt, width=lw(0.06))
+        for i, h in enumerate((0.45, 0.8, 0.6, 1.25)):
+            x0 = -0.85 + i * 0.45; dd.rounded_rectangle([X(x0), Y(0.85 - h), X(x0 + 0.3), Y(0.85)], int(s * 0.05) * S, fill=c)
+        dd.line([X(-0.75), Y(0.05), X(-0.25), Y(-0.3), X(0.15), Y(-0.1), X(0.75), Y(-0.75)], fill=Wt, width=lw(0.08), joint="curve")
+        dd.polygon([(X(0.95), Y(-0.95)), (X(0.55), Y(-0.85)), (X(0.85), Y(-0.55))], fill=Wt)
+    elif name == "wallet":           # portefeuille
+        dd.rounded_rectangle([X(-0.8), Y(-0.75), X(0.6), Y(-0.35)], int(s * 0.1) * S, fill=Wt)
+        dd.rounded_rectangle([X(-1), Y(-0.5), X(1), Y(0.9)], int(s * 0.18) * S, fill=c)
+        dd.rounded_rectangle([X(0.35), Y(0.0), X(1.08), Y(0.45)], int(s * 0.12) * S, fill=Wt)
+        dd.ellipse([X(0.55), Y(0.12), X(0.76), Y(0.33)], fill=c)
+    elif name == "calculator":       # calculatrice
+        dd.rounded_rectangle([X(-0.75), Y(-1), X(0.75), Y(1)], int(s * 0.14) * S, fill=c)
+        dd.rounded_rectangle([X(-0.55), Y(-0.8), X(0.55), Y(-0.38)], int(s * 0.06) * S, fill=Wt)
+        dd.text((X(0.45), Y(-0.59)), "€", font=F("XB", int(s * 0.26) * S), fill=N, anchor="rm")
+        for r in range(3):
+            for k in range(3):
+                x = -0.5 + k * 0.38; y = -0.18 + r * 0.38
+                dd.rounded_rectangle([X(x), Y(y), X(x + 0.26), Y(y + 0.26)], int(s * 0.05) * S, fill=Wt if (r, k) != (2, 2) else N)
+    elif name == "document":         # contrat avec sceau
+        dd.rounded_rectangle([X(-0.75), Y(-1), X(0.6), Y(1)], int(s * 0.1) * S, fill=Wt)
+        for k in range(5): dd.rounded_rectangle([X(-0.55), Y(-0.75 + k * 0.28), X(0.4 - (0.35 if k == 4 else 0)), Y(-0.67 + k * 0.28)], 4 * S, fill=NAVY1 + (255,))
+        dd.ellipse([X(0.15), Y(0.35), X(0.95), Y(1.15)], fill=c)
+        dd.text((X(0.55), Y(0.75)), "€", font=F("XB", int(s * 0.45) * S), fill=N, anchor="mm")
+    elif name == "family":           # deux adultes + un enfant
+        for px, sc, col in ((-0.55, 1.0, c), (0.55, 1.0, c), (0, 0.68, Wt)):
+            hy = -0.55 if sc == 1 else -0.05
+            dd.ellipse([X(px - 0.22 * sc), Y(hy - 0.22 * sc), X(px + 0.22 * sc), Y(hy + 0.22 * sc)], fill=col)
+            dd.rounded_rectangle([X(px - 0.36 * sc), Y(hy + 0.3 * sc), X(px + 0.36 * sc), Y(0.95)], int(s * 0.16 * sc) * S, fill=col, outline=N, width=4 * S)
+    elif name == "building":         # immeuble
+        dd.rectangle([X(-0.7), Y(-1), X(0.4), Y(0.95)], fill=c)
+        dd.rectangle([X(0.4), Y(-0.35), X(0.95), Y(0.95)], fill=Wt)
+        for r in range(5):
+            for k in range(3): dd.rectangle([X(-0.55 + k * 0.33), Y(-0.85 + r * 0.33), X(-0.38 + k * 0.33), Y(-0.65 + r * 0.33)], fill=N)
+        dd.rectangle([X(-0.3), Y(0.6), X(0.0), Y(0.95)], fill=Wt)
+        for r in range(3): dd.rectangle([X(0.55), Y(-0.2 + r * 0.35), X(0.8), Y(-0.02 + r * 0.35)], fill=c)
+    elif name == "fuel":             # pompe à carburant
+        dd.rounded_rectangle([X(-0.8), Y(-0.95), X(0.3), Y(0.95)], int(s * 0.1) * S, fill=c)
+        dd.rounded_rectangle([X(-0.62), Y(-0.75), X(0.12), Y(-0.25)], int(s * 0.06) * S, fill=Wt)
+        dd.line([X(0.3), Y(-0.55), X(0.7), Y(-0.55), X(0.85), Y(-0.3), X(0.85), Y(0.45), X(0.65), Y(0.6)], fill=Wt, width=lw(0.09), joint="curve")
+        dd.polygon([(X(-0.25), Y(0.05)), (X(-0.05), Y(0.38)), (X(-0.25), Y(0.62)), (X(-0.45), Y(0.38))], fill=N)
+    elif name == "card":             # carte bancaire
+        dd.rounded_rectangle([X(-1), Y(-0.65), X(1), Y(0.65)], int(s * 0.14) * S, fill=c)
+        dd.rectangle([X(-1), Y(-0.38), X(1), Y(-0.16)], fill=N)
+        dd.rounded_rectangle([X(-0.78), Y(0.0), X(-0.35), Y(0.3)], int(s * 0.05) * S, fill=Wt)
+        for k in range(3): dd.rounded_rectangle([X(-0.1 + k * 0.32), Y(0.32), X(0.15 + k * 0.32), Y(0.42)], 3 * S, fill=Wt)
+    elif name == "cart2":            # panier de courses rempli
+        for i, (x, h, col) in enumerate(((-0.45, 0.55, Wt), (-0.1, 0.8, c), (0.25, 0.6, Wt))):
+            dd.rounded_rectangle([X(x), Y(-0.15 - h), X(x + 0.3), Y(-0.1)], int(s * 0.06) * S, fill=col)
+        dd.line([X(-1), Y(-0.75), X(-0.75), Y(-0.75), X(-0.55), Y(0.45), X(0.75), Y(0.45)], fill=c, width=lw(0.1), joint="curve")
+        dd.polygon([(X(-0.7), Y(-0.15)), (X(0.95), Y(-0.15)), (X(0.78), Y(0.3)), (X(-0.6), Y(0.3))], fill=c)
+        for xx in (-0.4, 0.6): dd.ellipse([X(xx - 0.15), Y(0.6), X(xx + 0.15), Y(0.9)], fill=Wt)
+    elif name == "gift":             # cadeau (primes, dons)
+        dd.rectangle([X(-0.8), Y(-0.2), X(0.8), Y(0.95)], fill=c)
+        dd.rectangle([X(-0.95), Y(-0.5), X(0.95), Y(-0.15)], fill=c)
+        dd.rectangle([X(-0.13), Y(-0.5), X(0.13), Y(0.95)], fill=Wt)
+        dd.ellipse([X(-0.6), Y(-1), X(-0.02), Y(-0.5)], outline=Wt, width=lw(0.09))
+        dd.ellipse([X(0.02), Y(-1), X(0.6), Y(-0.5)], outline=Wt, width=lw(0.09))
 
 def photo_bg(path, W, H, dark=0.5):
     """photo Unsplash en fond : recadrée, assombrie en bleu nuit, dégradé fort en bas (titre) et en haut (logo)."""
