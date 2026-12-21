@@ -32,6 +32,9 @@ Format validé par Tomas le 21/12/2026. Une vidéo verticale de géographie, ent
    `[1:a]atrim=S:S+T,asetpts=PTS-STARTPTS,afade=t=in:d=0.4,afade=t=out:st=T-2.2:d=2.2,volume=0.85` plus les clics (adelay ≈ 1780 ms pour SUPPR, et l'instant du CTRL + Z), puis `amix normalize=0` et `alimiter=limit=0.95`.
 6. Contrôle final : ffprobe (1080×1920, durée), et 4 images extraites de la vidéo finale.
 
+## Publication Buffer (testée le 21/12/2026)
+- Le connecteur Buffer NeuroneSat n'accepte PAS de lien dans `assets` : il faut d'abord `mcp__Buffer_Neuronesat__upload_asset` (organizationId, url = lien raw GitHub figé, name = <fichier>.mp4), puis attendre le statut "ready" (`list_assets`), puis `assets = [{"video": {"id": "<id>"}}]` dans `create_post`. Le même identifiant sert pour les 3 réseaux.
+
 ## Pièges déjà rencontrés
 - `cairocffi` : `text_extents()` renvoie un tuple ; la largeur d'avance est `[4]`.
 - En warpAffine, utiliser `BORDER_CONSTANT` (couleur océan sombre (40,22,8)), jamais `BORDER_REFLECT`, qui crée des continents en miroir.

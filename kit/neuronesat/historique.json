@@ -75,7 +75,15 @@
     "zQ1FERRiUX8",
     "_QdFx92MO2U"
    ],
-   "publie": false
+   "publie": true,
+   "creneau": "test",
+   "date_publication": "2026-12-21T16:26+01:00",
+   "fichier": "neuronesat/2026-12-21_indonesie.mp4",
+   "ids_buffer": {
+    "tiktok": "6b29452c6d39ae969137bbb4",
+    "facebook": "6b294536da5a922489750a81",
+    "youtube": "6b2945418af02cd4f30c6806"
+   }
   }
  ],
  "idees_non_faites": [
