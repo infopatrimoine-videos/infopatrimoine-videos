@@ -1,0 +1,113 @@
+{
+ "chaine": "NeuroneSat",
+ "format": "Et si on supprimait … ? (carte satellite animée + photos)",
+ "videos": [
+  {
+   "date": "2026-12-20",
+   "sujet": "Himalaya",
+   "variante": "chaîne de montagnes remplacée par une mer",
+   "themes": [
+    "mousson",
+    "glaciers 3e pôle",
+    "10 fleuves, 1,65 milliard de personnes",
+    "Népal",
+    "Inde qui pousse vers le nord"
+   ],
+   "publie": false
+  },
+  {
+   "date": "2026-12-20",
+   "sujet": "Panama",
+   "variante": "pays supprimé, Atlantique et Pacifique reliés",
+   "themes": [
+    "canal 3-5 % du commerce",
+    "4,6 M d'habitants",
+    "Gulf Stream (modèles)",
+    "grand échange interaméricain",
+    "espèces jumelles"
+   ],
+   "publie": false
+  },
+  {
+   "date": "2026-12-21",
+   "sujet": "Détroit de Gibraltar",
+   "variante": "détroit bouché, Méditerranée qui s'assèche",
+   "themes": [
+    "évaporation x2-3",
+    "1 000 ans",
+    "Fosse Calypso",
+    "+10 m océans (calcul)",
+    "crise messinienne",
+    "inondation zancléenne"
+   ],
+   "publie": false
+  },
+  {
+   "date": "2026-12-21",
+   "sujet": "Sahara",
+   "variante": "désert remplacé par une mer + Sahara vert",
+   "themes": [
+    "poussière 182 Mt",
+    "Amazonie 27,7 Mt et 22 000 t de phosphore",
+    "ouragans",
+    "Sahara vert 11 000-5 000 ans",
+    "Méga-Tchad",
+    "Bodélé"
+   ],
+   "publie": false
+  },
+  {
+   "date": "2026-12-21",
+   "sujet": "Indonésie",
+   "variante": "pays supprimé + photos Unsplash",
+   "themes": [
+    "17 000 îles, 285 M habitants",
+    "orangs-outans",
+    "dragon de Komodo",
+    "Tambora 1815, année sans été, Frankenstein",
+    "muscade, Run contre Manhattan"
+   ],
+   "photos_unsplash": [
+    "mAxA2OmTmKA",
+    "oYXKGFQF-38",
+    "j1RbkaDVWSw",
+    "zk8t1gG_5no",
+    "zQ1FERRiUX8",
+    "_QdFx92MO2U"
+   ],
+   "publie": false
+  }
+ ],
+ "idees_non_faites": [
+  "Islande",
+  "Grande-Bretagne",
+  "Italie",
+  "Japon",
+  "Madagascar",
+  "Nouvelle-Zélande",
+  "Groenland (calotte)",
+  "Alpes",
+  "Andes",
+  "Rocheuses",
+  "Nil",
+  "Amazone (fleuve)",
+  "Mer Rouge / Suez",
+  "Détroit d'Ormuz",
+  "Détroit de Malacca",
+  "Bosphore",
+  "Cuba",
+  "Antarctique",
+  "Mer Caspienne",
+  "Mer Noire",
+  "Australie",
+  "Sri Lanka",
+  "Hawaï",
+  "Chili",
+  "Égypte",
+  "Lac Baïkal",
+  "Kamtchatka",
+  "Islande (dorsale)",
+  "Corse",
+  "Bretagne"
+ ]
+}
