@@ -1,1 +1,21 @@
-{"serie":"Le Dernier Pays","videos":[{"num":1,"date":"2026-12-22","fichier":"neuronesat/dernier-pays/duel-01.mp4","titre":"France ou Mexique : qui disparaît ce soir ?","perdant":"fr","photo":"EaEEml67Ws8 (Bas van Breukelen)","musique_depart":0,"publie":false,"ids_buffer":{}}]}
+{
+ "serie": "Le Dernier Pays",
+ "videos": [
+  {
+   "num": 1,
+   "date": "2026-12-21",
+   "fichier": "neuronesat/dernier-pays/duel-01.mp4",
+   "titre": "France ou Mexique : qui disparaît ce soir ?",
+   "perdant": "fr",
+   "photo": "EaEEml67Ws8 (Bas van Breukelen)",
+   "musique_depart": 0,
+   "publie": true,
+   "ids_buffer": {
+    "tiktok": "6b298c28e4b3323f7184f523",
+    "facebook": "6b298c3271a504c4314d7c6a",
+    "youtube": null
+   },
+   "note": "YouTube refusé par Buffer : 1 publication YouTube par jour au maximum"
+  }
+ ]
+}
