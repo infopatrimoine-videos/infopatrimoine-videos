@@ -32,6 +32,9 @@ Format validé par Tomas le 21/12/2026. Une vidéo verticale de géographie, ent
    `[1:a]atrim=S:S+T,asetpts=PTS-STARTPTS,afade=t=in:d=0.4,afade=t=out:st=T-2.2:d=2.2,volume=0.85` plus les clics (adelay ≈ 1780 ms pour SUPPR, et l'instant du CTRL + Z), puis `amix normalize=0` et `alimiter=limit=0.95`.
 6. Contrôle final : ffprobe (1080×1920, durée), et 4 images extraites de la vidéo finale.
 
+## Titre et légende (demande de Tomas du 21/12/2026)
+- Titre ET légende = seulement « Et si on supprimait <le sujet> ? » (ex. « Et si on supprimait l'Himalaya ? »). Pas de description, pas de hashtags, pas de sources ni de crédits dans la légende : les longues descriptions marchent moins bien sur TikTok. Les crédits photos restent sur les cartes photo dans la vidéo.
+
 ## Publication Buffer (testée le 21/12/2026)
 - Le connecteur Buffer NeuroneSat n'accepte PAS de lien dans `assets` : il faut d'abord `mcp__Buffer_Neuronesat__upload_asset` (organizationId, url = lien raw GitHub figé, name = <fichier>.mp4), puis attendre le statut "ready" (`list_assets`), puis `assets = [{"video": {"id": "<id>"}}]` dans `create_post`. Le même identifiant sert pour les 3 réseaux.
 
