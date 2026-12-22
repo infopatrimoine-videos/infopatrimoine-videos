@@ -7,6 +7,7 @@ L0, B1 = -50, 84
 K = math.cos(math.radians(65)); PF = 60 / K
 
 exec(open('helpers.py').read())
+from voix import tmap, duree   # la voix commande le tempo (sans tempo.json : durée nominale)
 
 def geo2s(lon, lat, cam):
     clon, clat, z = cam
@@ -229,6 +230,7 @@ def overlay(cr, t, cam):
     for p in ISL: dashed_outline(cr, p, cam, a, t, (0.3, 0.9, 0.4, 0.3))
 
 def render(t):
+    t = tmap(t)          # t = temps de la vidéo -> temps nominal des scènes
     cam = camera(t)
     img = map_frame(t, cam)
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
@@ -243,7 +245,7 @@ if __name__ == '__main__':
         for ts in sys.argv[2:]:
             cv2.imwrite('still_%s.jpg' % ts, render(float(ts)), [cv2.IMWRITE_JPEG_QUALITY, 88])
     else:
-        t0, t1, outf = float(sys.argv[2]), float(sys.argv[3]), sys.argv[4]
+        T = duree(DUR); t0, t1 = (0, T / 2) if sys.argv[2] == '0' else (T / 2, T); outf = sys.argv[3]
         p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-',
                               '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-pix_fmt', 'yuv420p', outf], stdin=subprocess.PIPE)
         for n in range(round(t0 * FPS), round(t1 * FPS)):

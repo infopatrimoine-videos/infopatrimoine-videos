@@ -22,4 +22,5 @@ for c in $ICONS; do
   python3 -c "import cairosvg;cairosvg.svg2png(url='emoji/$c.svg',write_to='/home/claude/work/icons/$c.png',output_width=128,output_height=128)"
 done
 cp /home/claude/infopatrimoine-videos/kit/neuronesat/helpers.py /home/claude/work/
+cp /home/claude/infopatrimoine-videos/kit/neuronesat/voix.py /home/claude/work/
 ls -la /home/claude/dl/9e8029.jpg && echo "setup ok"
