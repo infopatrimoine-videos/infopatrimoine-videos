@@ -136,11 +136,54 @@
     "facebook": "6b2a167963db521ce129e456",
     "youtube": "6b2a167963db521ce129e457"
    },
-   "date_publication": "2026-12-22T08:00+01:00"
+   "date_publication": "2026-12-22T08:00+01:00",
+   "note": "YouTube : publication en erreur dans Buffer (limite quotidienne de publications de la chaîne), constaté le 22/12 à 14h15"
+  },
+  {
+   "date": "2026-12-22",
+   "creneau": "soir",
+   "sujet": "Islande",
+   "variante": "île-pays supprimée (mer, plateau peu profond) + carte corrigée en latitude (x × cos 65°) + photos Unsplash + Islande fantôme qui « repousse »",
+   "themes": [
+    "103 000 km², glaciers et volcans",
+    "393 000 habitants à reloger (fin sept. 2025)",
+    "au moins 40 % des macareux de l'Atlantique nichent en Islande (Látrabjarg)",
+    "posée sur la dorsale médio-atlantique, plaques qui s'écartent d'environ 2 cm par an, volcans qui continuent sous la mer",
+    "≈ 90 % du chauffage des maisons par géothermie (2020)",
+    "Surtsey sortie de la mer en 1963-1967 à 32 km de la côte sud (UNESCO) → l'Islande pourrait repousser ? (hypothèse)"
+   ],
+   "sources": [
+    "https://www.statice.is/publications/news-archive/inhabitants/population-in-the-3rd-quarter-2025/",
+    "https://visiticeland.com/article/geography-of-iceland_1",
+    "https://www.allaboutbirds.org/news/?p=19215",
+    "https://orkustofnun.is/en/natural_resources/district_heating",
+    "https://whc.unesco.org/en/list/01267"
+   ],
+   "photos_unsplash": [
+    {
+     "id": "L5x451FPvJQ",
+     "photographe": "Sammy Schuckert"
+    },
+    {
+     "id": "ZUUU9F34xYk",
+     "photographe": "Yanshu Lee"
+    },
+    {
+     "id": "80x3QULJDN4",
+     "photographe": "Tetiana GRY"
+    },
+    {
+     "id": "vp5v7UNJFyM",
+     "photographe": "Yves Alarie"
+    }
+   ],
+   "musique": "Soundza « Sneaky Detective 1 » (gldx4nyzao15811hgocz7cag, généré par IA), passage 20-73,5 s + clic cmw9slebp5klcmmztf0giiwag",
+   "fichier": "neuronesat/2026-12-22_soir_islande.mp4",
+   "publie": false,
+   "ids_buffer": {}
   }
  ],
  "idees_non_faites": [
-  "Islande",
   "Grande-Bretagne",
   "Italie",
   "Japon",
@@ -166,7 +209,6 @@
   "Égypte",
   "Lac Baïkal",
   "Kamtchatka",
-  "Islande (dorsale)",
   "Corse",
   "Bretagne"
  ]
