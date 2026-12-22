@@ -179,8 +179,14 @@
    ],
    "musique": "Soundza « Sneaky Detective 1 » (gldx4nyzao15811hgocz7cag, généré par IA), passage 20-73,5 s + clic cmw9slebp5klcmmztf0giiwag",
    "fichier": "neuronesat/2026-12-22_soir_islande.mp4",
-   "publie": false,
-   "ids_buffer": {}
+   "publie": true,
+   "ids_buffer": {
+    "asset": "6b2a7998b482df5de606af01",
+    "tiktok": "6b2a79a292043bee71c53533",
+    "facebook": "6b2a79a32e721ce1592c2316",
+    "youtube": "6b2a79a3768d8441bcb207ff"
+   },
+   "date_publication": "2026-12-22T17:00+01:00"
   }
  ],
  "idees_non_faites": [
