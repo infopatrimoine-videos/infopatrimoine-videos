@@ -84,6 +84,53 @@
     "facebook": "6b294536da5a922489750a81",
     "youtube": "6b2945418af02cd4f30c6806"
    }
+  },
+  {
+   "date": "2026-12-22",
+   "creneau": "matin",
+   "sujet": "Madagascar",
+   "variante": "île-pays supprimée (mer) + photos Unsplash + radeau",
+   "themes": [
+    "587 000 km², 4e plus grande île",
+    "30,3 M d'habitants à reloger",
+    "100+ espèces de lémuriens, 95 % menacées",
+    "baobabs nés à Madagascar, 6 espèces sur 8",
+    "1er producteur mondial de vanille",
+    "isolée ~90 Ma, ancêtres des lémuriens venus d'Afrique sur des radeaux, courants vers l'île il y a 20-60 Ma (modèles)"
+   ],
+   "sources": [
+    "https://lemur.duke.edu/protect/overview-madagascar-conservation-programs/why-madagascar-matters",
+    "https://www.worldbank.org/ext/en/country/madagascar/fragments/context",
+    "https://amp.cnn.com/cnn/2024/06/24/science/baobab-tree-origin-study-scn-spc",
+    "https://www.nature.com/articles/s41586-024-07447-4",
+    "https://www.atlasobscura.com/articles/madagascar-vanilla",
+    "https://www.nationalgeographic.com/animals/article/madagascar-wildlife-lemurs-evolution-rafts",
+    "https://www.cbc.ca/technology/story/2010/01/20/tech-madagascar-animals.html",
+    "https://link.springer.com/article/10.1038/nature08706",
+    "https://wildmadagascar.org/overview/cia-Geography.html"
+   ],
+   "photos_unsplash": [
+    {
+     "id": "83gB_koMuvA",
+     "photographe": "Zdeněk Macháček"
+    },
+    {
+     "id": "WBCefg9hYo4",
+     "photographe": "Pierre Bamin"
+    },
+    {
+     "id": "yPSbirjJWzs",
+     "photographe": "Graphic Node"
+    },
+    {
+     "id": "TYA9f8hYEX4",
+     "photographe": "Jocelyn Morales"
+    }
+   ],
+   "musique": "Soundza « Pizzicato Comedy 2 » (wztwavy5k7y08d7qbqhokswd, généré par IA), passage 20-73 s + clic cmw9slebp5klcmmztf0giiwag",
+   "fichier": "neuronesat/2026-12-22_matin_madagascar.mp4",
+   "publie": false,
+   "ids_buffer": {}
   }
  ],
  "idees_non_faites": [
@@ -91,7 +138,6 @@
   "Grande-Bretagne",
   "Italie",
   "Japon",
-  "Madagascar",
   "Nouvelle-Zélande",
   "Groenland (calotte)",
   "Alpes",
