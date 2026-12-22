@@ -25,8 +25,13 @@
    "perdant": "po",
    "photo": "IMwezv70-10 (Kasia Derenda)",
    "musique_depart": 22,
-   "publie": false,
-   "ids_buffer": {}
+   "publie": true,
+   "ids_buffer": {
+    "tiktok": "6b2ab324fa9d6c9e04951d5b",
+    "facebook": "6b2ab325ebb2a1830b590e87",
+    "youtube": null
+   },
+   "note": "YouTube refusé par Buffer : 1 publication YouTube par jour au maximum"
   }
  ]
 }
