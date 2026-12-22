@@ -16,6 +16,17 @@
     "youtube": null
    },
    "note": "YouTube refusé par Buffer : 1 publication YouTube par jour au maximum"
+  },
+  {
+   "num": 2,
+   "date": "2026-12-22",
+   "fichier": "neuronesat/dernier-pays/duel-02.mp4",
+   "titre": "Royaume-Uni ou Portugal : qui disparaît ce soir ?",
+   "perdant": "po",
+   "photo": "IMwezv70-10 (Kasia Derenda)",
+   "musique_depart": 22,
+   "publie": false,
+   "ids_buffer": {}
   }
  ]
 }
