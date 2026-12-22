@@ -129,8 +129,14 @@
    ],
    "musique": "Soundza « Pizzicato Comedy 2 » (wztwavy5k7y08d7qbqhokswd, généré par IA), passage 20-73 s + clic cmw9slebp5klcmmztf0giiwag",
    "fichier": "neuronesat/2026-12-22_matin_madagascar.mp4",
-   "publie": false,
-   "ids_buffer": {}
+   "publie": true,
+   "ids_buffer": {
+    "asset": "6b2a166effe73299a48dcc8c",
+    "tiktok": "6b2a1678b73269c5662829f7",
+    "facebook": "6b2a167963db521ce129e456",
+    "youtube": "6b2a167963db521ce129e457"
+   },
+   "date_publication": "2026-12-22T08:00+01:00"
   }
  ],
  "idees_non_faites": [
