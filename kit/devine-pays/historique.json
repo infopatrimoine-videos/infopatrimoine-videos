@@ -1,0 +1,6 @@
+{
+ "serie": "Devine le pays",
+ "episodes": [
+  {"num": 1, "date": null, "fichier": "neuronesat/devine-pays/devine-01.mp4", "pays": ["Islande", "Argentine", "Belgique", "Afrique du Sud", "Angola", "Botswana"], "musique_depart": 0, "publie": false, "ids_buffer": {}}
+ ]
+}

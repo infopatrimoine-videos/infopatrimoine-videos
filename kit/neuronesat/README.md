@@ -56,3 +56,6 @@ Format validé par Tomas le 21/12/2026. Une vidéo verticale de géographie, ent
 - La neige (Sibérie, Groenland) peut être prise pour de l'eau par `grade()` : c'est sans gravité.
 - Buffer refuse plus d'une publication YouTube par jour sur cette chaîne (constaté les 21 et 22/12/2026) : la 2e et la 3e vidéo du jour échouent sur YouTube.
 - Pays loin de l'équateur : corrige l'écrasement de la carte (x × cos(latitude)), voir `exemples/islande_prep.py`.
+
+## Roulement du créneau de 17 h (demande de Tomas du 23/12/2026)
+- À partir du 24/12/2026, le créneau du soir alterne : un jour « Devine le pays » (kit/devine-pays/README.md), un jour « Et si on supprimait … ? ». Le matin reste toujours « Et si on supprimait … ? ».
