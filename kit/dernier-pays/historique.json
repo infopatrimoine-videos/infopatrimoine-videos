@@ -41,8 +41,13 @@
    "perdant": "ja",
    "photo": "MHs6pLaS5DY (Filiz Elaerts)",
    "musique_depart": 44,
-   "publie": false,
-   "ids_buffer": {}
+   "publie": true,
+   "ids_buffer": {
+    "tiktok": "6b2c0430f2733292652bd2ef",
+    "facebook": "6b2c04309861242f575512a5",
+    "youtube": null
+   },
+   "note": "YouTube refusé par Buffer : 1 publication YouTube par jour au maximum"
   }
  ]
 }
