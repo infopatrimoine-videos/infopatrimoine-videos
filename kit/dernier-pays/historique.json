@@ -32,6 +32,17 @@
     "youtube": null
    },
    "note": "YouTube refusé par Buffer : 1 publication YouTube par jour au maximum"
+  },
+  {
+   "num": 3,
+   "date": "2026-12-23",
+   "fichier": "neuronesat/dernier-pays/duel-03.mp4",
+   "titre": "Colombie ou Japon : qui disparaît ce soir ?",
+   "perdant": "ja",
+   "photo": "MHs6pLaS5DY (Filiz Elaerts)",
+   "musique_depart": 44,
+   "publie": false,
+   "ids_buffer": {}
   }
  ]
 }
