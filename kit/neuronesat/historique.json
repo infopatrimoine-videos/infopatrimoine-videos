@@ -234,7 +234,8 @@
     "facebook": "6b2b6854a7f3c17585c3aa63",
     "youtube": "6b2b6854e4cc67a486efa66f"
    },
-   "date_publication": "2026-12-23T08:00+01:00"
+   "date_publication": "2026-12-23T08:00+01:00",
+   "note": "YouTube : publication en erreur dans Buffer (limite quotidienne de publications de la chaîne), constaté le 23/12 à 14h15"
   },
   {
    "date": "2026-12-23",
@@ -280,8 +281,14 @@
    "musique": "Soundza « Playful Romantic Comedy 4 » (tofdnbwv7x8cyc9bhyup6n5y, généré par IA), passage 30-83,3 s + clic cmw9slebp5klcmmztf0giiwag",
    "voix": "ElevenLabs Yann (dx2ORrUlXO5zZntMhZms), eleven_v4, 1 génération, 840 caractères, 420 crédits ; calage sur les horodatages de mots fournis par la génération",
    "fichier": "neuronesat/2026-12-23_soir_sri-lanka.mp4",
-   "publie": false,
-   "ids_buffer": {}
+   "publie": true,
+   "ids_buffer": {
+    "asset": "6b2bcc13ab1f9c79650657f2",
+    "tiktok": "6b2bcc1c3d29d26256e513cf",
+    "facebook": "6b2bcc1d0425e4b2e93220b1",
+    "youtube": "6b2bcc1d3d29d26256e513d1"
+   },
+   "date_publication": "2026-12-23T17:00+01:00"
   }
  ],
  "idees_non_faites": [
