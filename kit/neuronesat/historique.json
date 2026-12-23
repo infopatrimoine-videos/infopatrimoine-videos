@@ -235,6 +235,53 @@
     "youtube": "6b2b6854e4cc67a486efa66f"
    },
    "date_publication": "2026-12-23T08:00+01:00"
+  },
+  {
+   "date": "2026-12-23",
+   "creneau": "soir",
+   "sujet": "Sri Lanka",
+   "variante": "île-pays supprimée (haut-fond puis grand fond) + photos Unsplash + zoom arrière sur le « trou » du géoïde de l'océan Indien (contour approximatif)",
+   "themes": [
+    "≈ 65 600 km² (CIA : 65 610 km²)",
+    "21,8 M d'habitants à reloger (recensement 2024 : 21 781 800)",
+    "thé de Ceylan : 262 M kg produits en 2024, 4e exportateur mondial en 2024",
+    "vraie cannelle : plus de 85 % du marché mondial (EDB Sri Lanka)",
+    "au moins 7 451 éléphants sauvages (recensement 2024, Département de la faune)",
+    "Indian Ocean Geoid Low : mer jusqu'à 106 m sous la normale sur plus de 3 M km², ≈ 1 200 km au sud-ouest de la pointe de l'Inde ; manteau moins dense (IISc, Geophys. Res. Lett. 2023)"
+   ],
+   "sources": [
+    "https://www.cia.gov/the-world-factbook/about/archives/2022/countries/sri-lanka",
+    "https://www.ft.lk/front-page/Population-hits-21-78-m-as-ageing-trend-deepens-Census-shows/44-790787",
+    "https://www.ft.lk/Front-Page/Tea-exports-garner-1-43-b-on-245-5-m-kilos-in-2024/44-772138",
+    "https://www.dailymirror.lk/business-news/Sri-Lanka-slips-to-worlds-4th-largest-tea-exporter-as-India-takes-3rd-spot/273-316517",
+    "https://www.srilankabusiness.com/blog/ceylon-cinnamon-reigns-supreme-in-the-global-cinnamon-market.html",
+    "https://www.newswire.lk/2026/06/10/sri-lankas-wild-elephant-population-rises-to-7451/",
+    "https://iisc.ac.in/scientists-find-out-the-cause-for-geoid-low-in-the-indian-ocean/",
+    "https://www.scientificamerican.com/article/giant-gravity-hole-in-the-ocean-may-be-the-ghost-of-an-ancient-sea/"
+   ],
+   "photos_unsplash": [
+    {
+     "id": "SDrAcUDJ-Qg",
+     "photographe": "Oliver Sjöström"
+    },
+    {
+     "id": "i9eaAR4dWi8",
+     "photographe": "Jerry Kavan"
+    },
+    {
+     "id": "yGFJqsMKeJ4",
+     "photographe": "Marta Matyszczyk"
+    },
+    {
+     "id": "v2zEiziFb44",
+     "photographe": "Tom Paisley"
+    }
+   ],
+   "musique": "Soundza « Playful Romantic Comedy 4 » (tofdnbwv7x8cyc9bhyup6n5y, généré par IA), passage 30-83,3 s + clic cmw9slebp5klcmmztf0giiwag",
+   "voix": "ElevenLabs Yann (dx2ORrUlXO5zZntMhZms), eleven_v4, 1 génération, 840 caractères, 420 crédits ; calage sur les horodatages de mots fournis par la génération",
+   "fichier": "neuronesat/2026-12-23_soir_sri-lanka.mp4",
+   "publie": false,
+   "ids_buffer": {}
   }
  ],
  "idees_non_faites": [
@@ -256,7 +303,6 @@
   "Mer Caspienne",
   "Mer Noire",
   "Australie",
-  "Sri Lanka",
   "Hawaï",
   "Chili",
   "Égypte",
