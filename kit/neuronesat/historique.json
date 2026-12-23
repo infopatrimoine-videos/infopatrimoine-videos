@@ -187,13 +187,54 @@
     "youtube": "6b2a79a3768d8441bcb207ff"
    },
    "date_publication": "2026-12-22T17:00+01:00"
+  },
+  {
+   "date": "2026-12-23",
+   "creneau": "matin",
+   "sujet": "Nouvelle-Zélande",
+   "variante": "pays supprimé (mer, antiméridien recollé) + carte corrigée en latitude (x × cos 41°) + photos Unsplash + Zealandia (contour approximatif)",
+   "themes": [
+    "≈ 268 000 km², montagnes et fjords",
+    "5,3 M d'habitants à reloger (sept. 2025)",
+    "kiwi : ne vole pas, endémique",
+    "seuls mammifères terrestres natifs : chauves-souris (DOC)",
+    "23,6 M de moutons (juin 2024), ≈ 4,5 par habitant",
+    "Zealandia : 4,9 M km², 94 % sous la mer (GSA Today 2017)",
+    "sans la NZ, presque que la Nouvelle-Calédonie hors de l'eau ? (hypothèse)"
+   ],
+   "sources": [
+    "https://www.cia.gov:443/the-world-factbook/countries/new-zealand/summaries",
+    "https://www.scoop.co.nz/stories/AK2511/S00410.htm",
+    "https://blog.doc.govt.nz/2018/09/03/new-zealands-unique-wildlife",
+    "https://www.rnz.co.nz/news/top/560252/gap-between-people-and-sheep-rapidly-closing",
+    "https://www.gns.cri.nz/news/new-hidden-continent-mostly-underwater-scientists-say/",
+    "https://www.geosociety.org/gsatoday/archive/27/3/article/GSATG321A.1.htm"
+   ],
+   "photos_unsplash": [
+    {
+     "id": "oXgPDa0OtAk",
+     "photographe": "Sébastien Goldberg"
+    },
+    {
+     "id": "9D5LXtLyOzE",
+     "photographe": "Smithsonian"
+    },
+    {
+     "id": "Pj6fYNRzRT0",
+     "photographe": "Andrea Lightfoot"
+    }
+   ],
+   "musique": "Soundza « Playful Romantic Comedy 2 » (mz8p35pr8h6csb68rln57o7c, généré par IA), passage 8-59,5 s + clic cmw9slebp5klcmmztf0giiwag",
+   "voix": "ElevenLabs Yann (dx2ORrUlXO5zZntMhZms), eleven_v4, 1 génération, 822 caractères, 411 crédits ; calage sur les horodatages de mots fournis par la génération",
+   "fichier": "neuronesat/2026-12-23_matin_nouvelle-zelande.mp4",
+   "publie": false,
+   "ids_buffer": {}
   }
  ],
  "idees_non_faites": [
   "Grande-Bretagne",
   "Italie",
   "Japon",
-  "Nouvelle-Zélande",
   "Groenland (calotte)",
   "Alpes",
   "Andes",
