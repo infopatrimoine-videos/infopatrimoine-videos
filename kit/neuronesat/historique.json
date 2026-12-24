@@ -289,6 +289,32 @@
     "youtube": "6b2bcc1d3d29d26256e513d1"
    },
    "date_publication": "2026-12-23T17:00+01:00"
+  },
+  {
+   "date": "2026-12-24",
+   "creneau": "matin",
+   "sujet": "Hawaï",
+   "variante": "archipel supprimé (mer, haut-fond conservé) + barres Mauna Kea / Everest + volcan sous-marin Kamaʻehuakanaloa qui « repousse » ; sans photos (Unsplash indisponible)",
+   "themes": [
+    "observatoire du Mauna Loa (CO2 depuis 1958)",
+    "plantes endémiques (près de 90 %)",
+    "Mauna Kea 10 211 m de la base au sommet",
+    "Kamaʻehuakanaloa, futur volcan émergé ?"
+   ],
+   "sources": [
+    "https://files.hawaii.gov/dbedt/economic/databook/2023-individual/05/050923.pdf",
+    "https://census.hawaii.gov/?p=6936",
+    "https://www.gml.noaa.gov/ccgg/trends",
+    "https://dlnr.hawaii.gov/forestry/plants/",
+    "https://www.usgs.gov/faqs/how-big-are-hawaiian-volcanoes",
+    "https://www.usgs.gov/volcanoes/kama%E2%80%98ehuakanaloa"
+   ],
+   "photos_unsplash": [],
+   "musique": "Soundza « First Light Particles » (cmv1e8x6q007p06l8anrcutww), départ à 20 s + clic cmw9slebp5klcmmztf0giiwag",
+   "voix": "ElevenLabs Yann (dx2ORrUlXO5zZntMhZms), eleven_v4, 836 caractères, 418 crédits",
+   "fichier": "neuronesat/2026-12-24_matin_hawaii.mp4",
+   "publie": false,
+   "ids_buffer": {}
   }
  ],
  "idees_non_faites": [
@@ -310,7 +336,6 @@
   "Mer Caspienne",
   "Mer Noire",
   "Australie",
-  "Hawaï",
   "Chili",
   "Égypte",
   "Lac Baïkal",
