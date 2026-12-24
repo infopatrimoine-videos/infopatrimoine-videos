@@ -313,8 +313,14 @@
    "musique": "Soundza « First Light Particles » (cmv1e8x6q007p06l8anrcutww), départ à 20 s + clic cmw9slebp5klcmmztf0giiwag",
    "voix": "ElevenLabs Yann (dx2ORrUlXO5zZntMhZms), eleven_v4, 836 caractères, 418 crédits",
    "fichier": "neuronesat/2026-12-24_matin_hawaii.mp4",
-   "publie": false,
-   "ids_buffer": {}
+   "publie": true,
+   "ids_buffer": {
+    "asset": "6b2cb9a9a8521f015f9ae8f0",
+    "tiktok": "6b2cb9b42880381f193acb0f",
+    "facebook": "6b2cb9b5a67e7d5caa74f031",
+    "youtube": "6b2cb9b5f4651c6202db8d1e"
+   },
+   "programme": "2026-12-24T08:00:00+01:00"
   }
  ],
  "idees_non_faites": [
