@@ -48,6 +48,18 @@
     "youtube": null
    },
    "note": "YouTube refusé par Buffer : 1 publication YouTube par jour au maximum"
+  },
+  {
+   "num": 4,
+   "date": "2026-12-24",
+   "fichier": "neuronesat/dernier-pays/duel-04.mp4",
+   "titre": "Madagascar ou Algérie : qui disparaît ce soir ?",
+   "perdant": "ag",
+   "photo": null,
+   "musique_depart": 66,
+   "publie": false,
+   "ids_buffer": {},
+   "note": "Sans photo : connecteur Unsplash en panne (503)"
   }
  ]
 }
