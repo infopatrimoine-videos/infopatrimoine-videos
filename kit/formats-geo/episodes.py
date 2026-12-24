@@ -35,26 +35,28 @@ D['intrus'] = [dict(num=1, items=[X(['UN SEUL PAYS', "*N'A PAS ACCÈS À LA MER*
  dict(num=3, items=[X(['UN SEUL PAYS', "*N'EST PAS EN EUROPE*"], ['ROU', 'TUN', 'BGR', 'HUN'], 'TUN', ['La Tunisie est', 'en Afrique du Nord']), X(['UN SEUL PAYS', "*N'A PAS ACCÈS À LA MER*"], ['VNM', 'THA', 'LAO', 'KHM'], 'LAO', ["C'est le seul", "d'Asie du Sud-Est"]), X(['UN SEUL PAYS NE TOUCHE PAS', '*LE BRÉSIL*'], ['PER', 'URY', 'ECU', 'COL'], 'ECU', ["Avec le Chili, c'est l'un des deux", "d'Amérique du Sud"]), X(['UN SEUL PAYS', "*N'A PAS DE ROI*"], ['ESP', 'FIN', 'DNK', 'SWE'], 'FIN', ['La Finlande est', 'une république'])])]
 M = lambda *c: [dict(c=x) for x in c]
 D['manquant'] = [dict(num=1, items=M('ESP', 'DEU', 'EGY', 'COL', 'ZMB', 'LAO')), dict(num=2, items=M('ITA', 'BRA', 'POL', 'THA', 'TZA', 'PRY')), dict(num=3, items=M('FRA', 'PER', 'NGA', 'IRN', 'AUT', 'GAB'))]
+# route = numéro du point atteint à la fin de la scène ; suivi = zoom de la caméra qui suit la route ; coupes = pas de route entre ce point et le suivant
 D['trajet'] = [dict(num=1, titre='Du Portugal à Singapour sans bateau ni avion ?', legende='Du Portugal à Singapour sans bateau ni avion ? Et toi, tu tenterais le voyage ?', court='LISBONNE → SINGAPOUR', fin=['TU TENTERAIS *LE VOYAGE* ?'],
-  route=[[-9.14, 38.72], [-3.7, 40.42], [2.35, 48.86], [16.37, 48.2], [19.04, 47.5], [23.32, 42.7], [28.98, 41.01], [32.85, 39.93], [44.0, 39.6], [51.4, 35.7], [59.6, 36.3], [64.4, 39.77], [69.24, 41.3], [76.9, 43.25], [87.6, 43.8], [103.8, 36.06], [102.7, 25.04], [102.6, 17.97], [100.5, 13.75], [99.3, 9.1], [101.7, 3.14], [103.76, 1.46], [103.85, 1.29]],
-  items=[S(4.5, [47, 27, 11.2, .74], ['DE LISBONNE', 'À *SINGAPOUR*', 'SANS BATEAU NI AVION ?'], route=0, pins=[[-9.14, 38.72, 'Lisbonne'], [103.85, 1.29, 'Singapour']]),
-   S(5, [8, 45, 24], ["ON TRAVERSE", "*L'EUROPE*"], route=5, h='LE DÉPART'),
-   S(5.5, [29.5, 40.6, 100], ['PONTS ET TUNNELS', "MÈNENT *EN ASIE*"], route=6, h='1er OBSTACLE', pins=[[28.98, 41.01, 'Le Bosphore']]),
-   S(6, [51, 39, 34], ['AUCUN PONT : ON LA', '*CONTOURNE PAR LE SUD*'], route=10, h='2e OBSTACLE', pins=[[50.8, 41.5, 'Mer Caspienne']]),
-   S(6, [79, 40, 27], ['ON PASSE AU NORD', '*DES MONTAGNES*'], route=14, h='3e OBSTACLE', pins=[[79.5, 42.0, 'Tian Shan']]),
-   S(6, [102, 27, 28], ['DEPUIS 2021, UN TRAIN', 'RELIE LA CHINE *AU LAOS*'], route=17, h='LE RACCOURCI'),
-   S(5.5, [102.5, 8, 36], ['CAP AU SUD PAR', '*LA THAÏLANDE ET LA MALAISIE*'], route=20, h='LA DERNIÈRE LIGNE DROITE'),
-   S(6, [103.8, 1.6, 190], ['UNE DIGUE-ROUTE DE 1 KM', 'MÈNE À *SINGAPOUR*'], route=22, h='DERNIER OBSTACLE : UNE ÎLE', pins=[[103.77, 1.45, 'La digue de Johor']]),
-   S(5.5, [47, 27, 11.2, .74], ["*EN THÉORIE*, OUI !", '{km} KM (CALCUL)'], route=22, h='VERDICT')]),
- dict(num=2, titre="De l'Alaska à la Terre de Feu par la route ?", legende="De l'Alaska à la Terre de Feu par la route ? Et toi, tu tenterais le voyage ?", court='ALASKA → TERRE DE FEU', fin=['TU TENTERAIS *LE VOYAGE* ?'],
-  route=[[-148.5, 70.2], [-147.7, 64.8], [-135.05, 60.72], [-122, 55.8], [-114.07, 51.05], [-104.99, 39.74], [-99.5, 27.5], [-99.13, 19.43], [-90.5, 14.6], [-84.09, 9.93], [-79.5, 9.0], [-77.7, 8.1], [-76.7, 7.9], [-75.56, 6.25], [-78.5, -.2], [-77.04, -12.05], [-70.4, -18.5], [-70.65, -33.45], [-71.3, -41.1], [-69.2, -51.6], [-69.5, -52.5], [-68.3, -54.8]],
+  points=[[-9.14, 38.72, 'Lisbonne'], [-3.7, 40.42, 'Madrid'], [2.35, 48.86, 'Paris'], [11.58, 48.14, 'Munich'], [16.37, 48.2, 'Vienne'], [19.04, 47.5, 'Budapest'], [23.32, 42.7, 'Sofia'], [28.95, 41.05, 'Istanbul'], [29.3, 40.93, ''], [32.85, 39.93, 'Ankara'], [44.4, 39.55, ''], [51.4, 35.7, 'Téhéran'], [59.6, 36.3, 'Mechhed'], [63.57, 39.09, ''], [64.42, 39.77, 'Boukhara'], [69.24, 41.3, 'Tachkent'], [76.9, 43.25, 'Almaty'], [80.25, 44.2, ''], [87.6, 43.8, 'Urumqi'], [103.8, 36.06, 'Lanzhou'], [104.07, 30.67, 'Chengdu'], [102.7, 25.04, 'Kunming'], [101.68, 21.19, 'Boten'], [102.6, 17.97, 'Vientiane'], [100.5, 13.75, 'Bangkok'], [100.47, 7.0, 'Hat Yai'], [101.7, 3.14, 'Kuala Lumpur'], [103.76, 1.49, 'Johor Bahru'], [103.85, 1.32, 'Singapour']],
+  items=[S(4, [47, 27, 11.2, .74], ['DE LISBONNE', 'À *SINGAPOUR*', 'SANS BATEAU NI AVION ?'], route=0, pins=[[-9.14, 38.72, 'Lisbonne'], [103.85, 1.29, 'Singapour']]),
+   S(6, None, ["ON TRAVERSE", "*TOUTE L'EUROPE*"], suivi=40, route=7, h='LE DÉPART'),
+   S(5, [29.08, 41.06, 560], ['ON PASSE LE PONT', '*VERS L\'ASIE*'], route=8, h='1er OBSTACLE : LE BOSPHORE'),
+   S(6.5, None, ['AUCUN PONT : ON LA', '*CONTOURNE PAR LE SUD*'], suivi=44, route=12, h='2e OBSTACLE : LA CASPIENNE', pins=[[50.8, 40.6, 'Mer Caspienne']]),
+   S(6.5, None, ['PAR BOUKHARA, TACHKENT', '*ET ALMATY*'], suivi=44, route=17, h="L'ASIE CENTRALE"),
+   S(6.5, None, ['TOUTE LA CHINE', '*PAR LA ROUTE*'], suivi=38, route=21, h='PLUS DE 4 000 KM'),
+   S(5.5, None, ['LA ROUTE ENTRE AU LAOS', '*À BOTEN*'], suivi=85, route=23, h='CAP AU SUD'),
+   S(5.5, None, ['ON DESCEND TOUTE', '*LA PÉNINSULE*'], suivi=55, route=27, h='THAÏLANDE, MALAISIE'),
+   S(5, [103.8, 1.42, 420], ['UNE DIGUE-ROUTE DE 1 KM', 'MÈNE À *SINGAPOUR*'], route=28, h='DERNIER OBSTACLE : UNE ÎLE'),
+   S(5, [47, 27, 11.2, .74], ["*EN THÉORIE*, OUI !", 'ENVIRON {km} KM DE ROUTE'], route=28, h='VERDICT')]),
+ dict(num=2, titre="De l'Alaska à la Terre de Feu par la route ?", legende="De l'Alaska à la Terre de Feu par la route ? Et toi, tu tenterais le voyage ?", court='ALASKA → TERRE DE FEU', fin=['TU TENTERAIS *LE VOYAGE* ?'], coupes=[11, 20],
+  points=[[-148.5, 70.2, 'Prudhoe Bay'], [-147.7, 64.8, 'Fairbanks'], [-135.05, 60.72, 'Whitehorse'], [-120.2, 55.76, ''], [-114.07, 51.05, 'Calgary'], [-104.99, 39.74, 'Denver'], [-99.5, 27.5, 'Laredo'], [-99.13, 19.43, 'Mexico'], [-90.5, 14.6, 'Guatemala'], [-84.09, 9.93, 'San José'], [-79.5, 9.0, 'Panama'], [-77.69, 8.16, 'Yaviza'], [-76.73, 8.09, 'Turbo'], [-75.56, 6.25, 'Medellín'], [-78.5, -.2, 'Quito'], [-77.04, -12.05, 'Lima'], [-70.3, -18.48, 'Arica'], [-70.65, -33.45, 'Santiago'], [-71.3, -41.1, 'Bariloche'], [-69.2, -51.62, 'Río Gallegos'], [-69.43, -52.46, ''], [-69.45, -52.56, ''], [-68.3, -54.8, 'Ushuaïa']],
   items=[S(4.5, [-95, 10, 11.5], ["DE L'ALASKA", '*À LA TERRE DE FEU*', 'PAR LA ROUTE ?'], route=0, pins=[[-68.3, -54.8, 'Ushuaïa']]),
-   S(6, [-122, 55, 17], ["ON TRAVERSE L'ALASKA", '*ET LE CANADA*'], route=5, h='LE DÉPART'),
-   S(6, [-92, 18, 25], ['LA ROUTE PANAMÉRICAINE', '*DESCEND VERS LE SUD*'], route=10, h='TOUT VA BIEN'),
-   S(7, [-77.7, 8.2, 120], ['ENVIRON 100 KM DE JUNGLE', '*SANS AUCUNE ROUTE*'], route=11, h="L'OBSTACLE", pins=[[-77.6, 8.0, 'Le bouchon du Darién']]),
-   S(6, [-74, -18, 17], ['DE LA COLOMBIE AU CHILI,', '*LA ROUTE REPREND*'], route=18, h='APRÈS LE DARIÉN'),
-   S(6, [-69.5, -53.2, 95], ['LA TERRE DE FEU EST UNE ÎLE :', '*IL FAUT UN BAC*'], route=21, h='DERNIER OBSTACLE', pins=[[-69.5, -52.5, 'Détroit de Magellan']]),
-   S(5.5, [-95, 10, 11.5], ['NON : LA ROUTE EST', '*COUPÉE AU PANAMA*'], route=21, h='VERDICT')])]
+   S(7, None, ["ON TRAVERSE L'ALASKA", '*ET LE CANADA*'], suivi=34, route=5, h='LE DÉPART'),
+   S(7, None, ['LA ROUTE PANAMÉRICAINE', '*DESCEND VERS LE SUD*'], suivi=40, route=10, h='TOUT VA BIEN'),
+   S(7, [-77.3, 8.3, 210], ['ENVIRON 100 KM DE JUNGLE', '*SANS AUCUNE ROUTE*'], route=12, h="L'OBSTACLE : LE DARIÉN"),
+   S(7.5, None, ['DE LA COLOMBIE AU CHILI,', '*LA ROUTE REPREND*'], suivi=34, route=18, h='APRÈS LE DARIÉN'),
+   S(6.5, [-69.4, -53.2, 130], ['LA TERRE DE FEU EST UNE ÎLE :', '*IL FAUT UN BAC*'], route=22, h='DERNIER OBSTACLE'),
+   S(5.5, [-95, 10, 11.5], ['NON : LA ROUTE EST', '*COUPÉE AU DARIÉN*'], route=22, h='VERDICT')])]
 D['frontiere'] = [dict(num=1, titre='Pourquoi la Namibie a-t-elle un bras ?', legende='Pourquoi la Namibie a-t-elle un bras ? Et toi, tu connais une frontière plus bizarre ?', court='UNE FRONTIÈRE BIZARRE', fin=['TU CONNAIS UNE FRONTIÈRE', '*PLUS BIZARRE* ?'],
   items=[S(4.5, [19, -21, 46], ['POURQUOI', '*LA NAMIBIE*', 'A-T-ELLE *UN BRAS* ?'], codes=['NAM']),
    S(5.5, [22.7, -17.9, 105], ['450 KM DE LONG,', '*32 KM* AU PLUS ÉTROIT'], codes=['NAM'], h='LA BANDE DE CAPRIVI'),
@@ -72,11 +74,9 @@ D['frontiere'] = [dict(num=1, titre='Pourquoi la Namibie a-t-elle un bras ?', le
    S(6.5, [-15.3, 13.7, 120], ['LONDRES TIENT LE FLEUVE,', '*PARIS LES TERRES AUTOUR*'], codes=['GMB'], fleuve='Gambia', h='AU XIXe SIÈCLE'),
    S(6, [-15.3, 13.5, 150], ['LA FRANCE ET LE ROYAUME-UNI', '*TRACENT LA FRONTIÈRE*'], codes=['GMB'], h='EN 1889'),
    S(5.5, [-14.8, 14.3, 80], ["C'EST LE PLUS PETIT PAYS", "*DE L'AFRIQUE CONTINENTALE*"], codes=['GMB'], h='LE RÉSULTAT')])]
-def hav(a, b):
-    from math import radians as r, sin, cos, asin, sqrt
-    return 12742 * asin(sqrt(sin(r(b[1] - a[1]) / 2) ** 2 + cos(r(a[1])) * cos(r(b[1])) * sin(r(b[0] - a[0]) / 2) ** 2))
+from itineraire import itineraire
 for e in D['trajet']:
-    km = sum(hav(a, b) for a, b in zip(e['route'], e['route'][1:])); s = 'PLUS DE ' + f'{int(km // 1000) * 1000:,}'.replace(',', ' ')
+    r = itineraire(e['points'], e.get('coupes', ())); e['trace'], e['ix'] = r['trace'], r['ix']; s = f"{r['km'] // 1000 * 1000:,}".replace(',', ' ')
     for i in e['items']: i['t'] = [l.replace('{km}', s) for l in i['t']]
-json.dump(D, open('episodes.json', 'w'), ensure_ascii=False, indent=1)
+json.dump(D, open('episodes.json', 'w'), ensure_ascii=False)
 print({k: len(v) for k, v in D.items() if k not in ('titres', 'legendes')})

@@ -9,7 +9,7 @@ Demande de Tomas du 24/12/2026 : 8 nouveaux formats courts dans le roulement. Vi
 | grand | Lequel est le plus grand ? | 4 duels, puis superposition à la même échelle (projection équivalente) |
 | intrus | Trouve l'intrus | 4 manches de 4 pays, 6 s |
 | manquant | Quel pays a disparu ? | 6 trous dans la carte, 5 s |
-| trajet | Le trajet impossible | récit : un itinéraire et ses obstacles |
+| trajet | Le trajet impossible | récit : un itinéraire sur les vraies routes, ses obstacles et un compteur de km |
 | frontiere | Pourquoi cette frontière est bizarre ? | récit : l'origine d'un tracé |
 
 ## Roulement (roulement.json)
@@ -28,6 +28,7 @@ Demande de Tomas du 24/12/2026 : 8 nouveaux formats courts dans le roulement. Vi
 - Chaque fait, date, superficie et indice est vérifié avec WebSearch sur une source fiable. Les épisodes 1 de vraifaux, grand, trajet et frontiere sont vérifiés (24/12/2026) ; les faits des épisodes 2 et 3 restent À VÉRIFIER avant publication. Corriger ou remplacer ce qui ne se confirme pas. Un nombre calculé porte « (calcul) ».
 - Codes pays = ADM0_A3 de Natural Earth. Pas de pays au territoire fortement disputé comme réponse (Maroc, Inde, Chine, Russie, Ukraine, Israël, Serbie, Géorgie…). Ni guerre, ni politique actuelle. Un itinéraire évite les zones de guerre et dit « en théorie ».
 - grand : écart d'au moins 2 %, superficies totales CIA World Factbook, France = métropole.
+- trajet (demande de Tomas du 24/12/2026) : le tracé suit TOUJOURS les vraies routes, jamais des lignes droites. On donne les villes de passage dans `points` ; `itineraire.py` calcule la route sur le réseau Natural Earth 10m et les kilomètres (`{km}` dans un texte = total arrondi au millier inférieur, à écrire « environ »). Regarder les distances affichées : une étape très au-dessus du vol d'oiseau, ou un raccord de plus de 5 km, cache un trou dans les données (ajouter une ville de passage). Un vrai trou sans route (Darién, bac) se met dans `coupes` : il est tracé en rouge pointillé et ne compte pas dans les km. `suivi=zoom` fait suivre la route par la caméra (34 à 85) ; `cam` donne une vue fixe. Sur la planche, vérifier que le point blanc reste à l'écran.
 - Récits : 45 à 60 s, 2 lignes courtes par scène, une idée par scène. cam = [lon, lat, zoom en px par degré] ; zoom minimum 11.
 - Idées. trajet : du Cap Nord à la Sicile, de Londres à Istanbul en train, le tour de la mer Noire, d'Oslo à Lisbonne. frontiere : le Lesotho entouré par l'Afrique du Sud, le Chili si long, la queue de la Croatie, le corridor de Wakhan, Brunei coupé en deux.
 

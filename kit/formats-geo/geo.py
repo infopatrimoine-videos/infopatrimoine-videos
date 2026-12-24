@@ -252,33 +252,86 @@ def fleuve(cr, nm, C):
         for l in FL[nm]:
             X, Y = C.xy(l[:, 0], l[:, 1]); [(cr.move_to if j == 0 else cr.line_to)(X[j], Y[j]) for j in range(len(X))]
         cr.set_line_width(lw); cr.set_line_join(cairo.LINE_JOIN_ROUND); cr.set_line_cap(cairo.LINE_CAP_ROUND); cr.set_source_rgb(*col); cr.stroke()
-RT = np.array(EP['route'], float) if 'route' in EP else None
+# trajets : le tracé suit les vraies routes (itineraire.py), la progression se fait en km de route
+if F == 'trajet':
+    from itineraire import km as _km
+    RT = np.array(EP['trace'], float); IX = EP['ix']; CO = {IX[c] for c in EP.get('coupes', [])}; _d = _km(RT[:-1], RT[1:]); SK = np.r_[0, np.cumsum(_d)]
+    _r = _d.copy(); _r[list(CO)] = 0; KR = np.r_[0, np.cumsum(_r)]
+    _g = np.arange(0, SK[-1] + 20, 20.); _q = np.exp(-.5 * (np.arange(-24, 25) / 8) ** 2); _q /= _q.sum()
+    LIS = np.column_stack([np.convolve(np.pad(np.interp(_g, SK, RT[:, c]), 24, 'edge'), _q, 'valid') for c in (0, 1)])
+    ROUTES = []
+    for f in json.load(open(A + 'roads.json'))['features']:
+        g, p = f['geometry'], f['properties']
+        if g and 'Ferry' not in str(p['type']) and p['scalerank'] <= 7:
+            for l in (g['coordinates'] if g['type'] == 'MultiLineString' else [g['coordinates']]): l = np.array([q[:2] for q in l]); ROUTES.append((l, *l.min(0), *l.max(0)))
 def scene(t): j = max(i for i in range(n) if DEB[i] <= t + 1e-6); return j, t - DEB[j]
+def avance(j, x):
+    a = SK[IX[IT[j - 1]['route']]] if j else 0; b = SK[IX[IT[j]['route']]]; return lerp(a, b, ease((x - .4) / max(1, IT[j]['d'] - 1.2)))
+def cible(j, x):
+    s = IT[j]
+    if 'suivi' in s: p = avance(j, x); lo, la = [float(np.interp(p, _g, LIS[:, c])) for c in (0, 1)]; return lo, la, s['suivi'], max(.35, math.cos(math.radians(la)))
+    c = s['cam']; return c[0], c[1], c[2] * (1 + .02 * x / s['d']), c[3] if len(c) > 3 else max(.35, math.cos(math.radians(c[1])))
+def camera(j, x):
+    b = cible(j, x)
+    if j == 0 or x >= 1.5: return Cam(b[0], b[1], max(b[2], 11), k=b[3])
+    a = cible(j - 1, IT[j - 1]['d']); u = ease(x / 1.5); z = math.exp(lerp(math.log(a[2]), math.log(b[2]), u))
+    if math.hypot(b[0] - a[0], b[1] - a[1]) * min(a[2], b[2]) > 700: z *= 1 - .45 * math.sin(math.pi * u)
+    return Cam(lerp(a[0], b[0], u), lerp(a[1], b[1], u), max(z, 11), k=lerp(a[3], b[3], u))
+def reseau(im, C):
+    """les autres routes de la région, en filigrane"""
+    a = min(1, (C.z - 22) / 12) * .30
+    if a <= 0: return im
+    zx = C.z * C.k; x0, x1, y0, y1 = C.lon - C.cx / zx, C.lon + (W - C.cx) / zx, C.lat - (H - C.cy) / C.z, C.lat + C.cy / C.z
+    L = [np.round(np.column_stack([C.cx + (l[:, 0] - C.lon) * zx, C.cy - (l[:, 1] - C.lat) * C.z]) * 8).astype(np.int32) for l, p, q, r, s in ROUTES if p < x1 and r > x0 and q < y1 and s > y0]
+    o = im.copy(); cv2.polylines(o, L, False, (235, 235, 235), 2, cv2.LINE_AA, 3); return cv2.addWeighted(o, a, im, 1 - a, 0)
+def trajet(cr, C, p):
+    q = int(np.searchsorted(SK, p, 'right')) - 1; q = min(q, len(RT) - 2); e = RT[q] + (RT[q + 1] - RT[q]) * min(1, (p - SK[q]) / max(SK[q + 1] - SK[q], 1e-6)); pts = np.vstack([RT[:q + 1], e])
+    X, Y = C.cx + (pts[:, 0] - C.lon) * C.z * C.k, C.cy - (pts[:, 1] - C.lat) * C.z; cr.set_line_join(cairo.LINE_JOIN_ROUND); cr.set_line_cap(cairo.LINE_CAP_ROUND)
+    for lw, col in ((19, (.03, .05, .15)), (10, JAUNE)):
+        cr.new_path(); cr.move_to(X[0], Y[0]); px, py = X[0], Y[0]
+        for m in range(1, len(X)):
+            if m - 1 in CO: cr.move_to(X[m], Y[m]); px, py = X[m], Y[m]; continue
+            if abs(X[m] - px) + abs(Y[m] - py) > 1.5 or m == len(X) - 1 or m in CO: cr.line_to(X[m], Y[m]); px, py = X[m], Y[m]
+        cr.set_line_width(lw); cr.set_source_rgb(*col); cr.stroke()
+    for c in CO:
+        if c < q or c == q:
+            cr.save(); cr.new_path(); cr.move_to(X[c], Y[c]); cr.line_to(X[c + 1], Y[c + 1]); cr.set_dash([18, 20]); cr.set_line_width(11); cr.set_source_rgb(*ROUGE); cr.stroke(); cr.restore()
+    return float(X[-1]), float(Y[-1]), q
+PLACE = {}
+def villes(cr, C, p, sauf):
+    pris = [(540, 1420, 2000, 330), (540, 230, 2000, 260)] + sauf
+    for (lo, la, nm, *_), i in zip(EP['points'], IX):
+        if not nm or SK[i] > p + 1 or C.z < 16 and i not in (0, IX[-1]): continue
+        x, y = C.cx + (lo - C.lon) * C.z * C.k, C.cy - (la - C.lat) * C.z; font(cr, 36); w = cr.text_extents(nm)[4]
+        if not (20 < x < W - 20 and 0 < y < H): continue
+        Z = ((x, y - 34), (x, y + 58), (x + w / 2 + 28, y + 12), (x - w / 2 - 28, y + 12)); k0 = PLACE.get(nm, 0)
+        for k in sorted(range(4), key=lambda k: k != k0):
+            sx, sy = Z[k]
+            if w / 2 + 14 < sx < W - w / 2 - 14 and all(abs(sx - a) > (w + c) / 2 + 8 or abs(sy - 12 - b) > (40 + d) / 2 for a, b, c, d in pris):
+                cr.new_path(); cr.arc(x, y, 10, 0, 2 * math.pi); cr.set_source_rgb(1, 1, 1); cr.fill_preserve(); cr.set_source_rgb(.03, .05, .15); cr.set_line_width(5); cr.stroke()
+                big_text(cr, sx, sy, [(nm, False)], 36); pris.append((sx, sy - 12, w, 40)); PLACE[nm] = k; break
 def m_recit(cr, t):
-    j, x = scene(t); s = IT[j]; a = IT[max(0, j - 1)]['cam']; b = s['cam']; u = ease(x / 1.5) if j else 1
-    lo, la = lerp(a[0], b[0], u), lerp(a[1], b[1], u); z = math.exp(lerp(math.log(a[2]), math.log(b[2]), u)); d = math.hypot(b[0] - a[0], b[1] - a[1])
-    if d * min(a[2], b[2]) > 700 and 0 < u < 1: z *= 1 - .45 * math.sin(math.pi * u)
-    kk = lambda q: q[3] if len(q) > 3 else max(.35, math.cos(math.radians(q[1]))); C = Cam(lo, la, max(z, 11) * (1 + .02 * x / s['d']), k=lerp(kk(a), kk(b), u)); im = vue(C); cd = s.get('codes', [])
+    j, x = scene(t); s = IT[j]; C = camera(j, x); im = vue(C); cd = s.get('codes', []); p = 0
+    if F == 'trajet': im = reseau(im, C)
     if cd: im = eclaire(im, cd, C, .55); contour(cr, cd, C, GREEN, 5, .10)
     if s.get('fleuve'): fleuve(cr, s['fleuve'], C)
-    if RT is not None:
-        p0 = IT[j - 1]['route'] if j else 0; k = lerp(p0, s['route'], ease((x - .5) / max(1, s['d'] - 1.7))); q = int(k); pts = list(RT[:q + 1])
-        if k > q: pts.append(RT[q] + (RT[q + 1] - RT[q]) * (k - q))
-        pts = np.array(pts); X, Y = C.xy(pts[:, 0], pts[:, 1]); X = C.cx + (pts[:, 0] - C.lon) * C.z * C.k
-        for lw, col in ((20, (.03, .05, .15)), (11, JAUNE)):
-            for m in range(len(X)): (cr.move_to if m == 0 else cr.line_to)(X[m], Y[m])
-            cr.set_line_join(cairo.LINE_JOIN_ROUND); cr.set_line_cap(cairo.LINE_CAP_ROUND); cr.set_line_width(lw); cr.set_source_rgb(*col); cr.stroke()
-        cr.arc(X[-1], Y[-1], 17, 0, 2 * math.pi); cr.set_source_rgb(1, 1, 1); cr.fill_preserve(); cr.set_source_rgb(.03, .05, .15); cr.set_line_width(6); cr.stroke()
-    for p in s.get('pins', []):
-        q = ramp(x, 1.3)
-        if q > 0:
-            px, py = C.xy(p[0], p[1]); punaise(cr, float(px), float(py), x); tag(cr, float(np.clip(px, 60 + 11 * len(p[2]), 1020 - 11 * len(p[2]))), float(py) - 125, p[2], q, size=36)
+    sauf = []
+    if F == 'trajet' and j: p = avance(j, x); hx, hy, q = trajet(cr, C, p)
+    for u in s.get('pins', []):
+        o = ramp(x, 1.3)
+        if o > 0:
+            px, py = C.xy(u[0], u[1]); px, py = float(px), float(py)
+            if not (-60 < px < W + 60): continue
+            cx = float(np.clip(px, 60 + 11 * len(u[2]), 1020 - 11 * len(u[2]))); punaise(cr, px, py, x); tag(cr, cx, py - 125, u[2], o, size=36); sauf += [(cx, py - 125, 22 * len(u[2]) + 60, 80), (px, py - 40, 70, 100)]
+    if F == 'trajet' and j:
+        villes(cr, C, p, sauf); cr.new_path(); cr.arc(hx, hy, 17, 0, 2 * math.pi); cr.set_source_rgb(1, 1, 1); cr.fill_preserve(); cr.set_source_rgb(*ORANGE); cr.set_line_width(8); cr.stroke()
     if j == 0:
         for m, l in enumerate(s['t']): titre(cr, 300 + 105 * m, l, 92, x, -1 if m == 0 else 0, 1, 980)
     else:
         tag(cr, 540, 170, EP['court'], 1, size=34); ombre(cr, 1330)
-        if s.get('h'): coul(cr, 540, 305, s['h'], 66, ORANGE, 1 + .2 * (1 - ease((x - .3) / .15))) if x > .3 else None
+        if s.get('h') and x > .3: coul(cr, 540, 305, s['h'], 66, ORANGE, 1 + .2 * (1 - ease((x - .3) / .15)))
         for m, l in enumerate(s['t']): titre(cr, 1370 + 88 * m, l, 70, x, .5 + .25 * m, 1, 990)
+        if F == 'trajet': coul(cr, 540, 1590, f'{int(round(float(np.interp(p, SK, KR)), -1)):,}'.replace(',', ' ') + ' KM', 74, JAUNE)
     cr.set_source_rgba(1, 1, 1, .25); rrect(cr, 240, 1652, 600, 12, 6); cr.fill(); cr.set_source_rgb(*GREEN); rrect(cr, 240, 1652, max(12, 600 * t / TF), 12, 6); cr.fill()
     return im
 def frame(t):
@@ -314,7 +367,7 @@ def bruitages(f):
     for m, fr in enumerate((523, 659, 784, 1047)): put(TF + .09 * m, son(fr, 1.2, .24, 4))
     with wave.open(f, 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((np.clip(o[:int(sr * T)], -1, 1) * 32767).astype(np.int16).tobytes())
 def temps():
-    if RECIT: return [DEB[j] + IT[j]['d'] - .6 for j in range(n)] + [TF + 2.5]
+    if RECIT: return [DEB[j] + IT[j]['d'] * q for j in range(n) for q in ((.45, .9) if F == 'trajet' and j else (.9,))] + [TF + 2.5]
     d = {'zoom': (.5, Q * .6, Q + 2.5), 'grand': (3, Q + 1, Q + 4.5)}.get(F, (Q * .6, Q + R - .5)); return [1.8] + [T0 + i * RD + q for i in range(n) for q in d] + [TF + 2.5]
 if __name__ == '__main__':
     c = sys.argv[3]
