@@ -14,8 +14,13 @@
     "Botswana"
    ],
    "musique_depart": 0,
-   "publie": false,
-   "ids_buffer": {}
+   "publie": true,
+   "ids_buffer": {
+    "asset": "6b2d1ab3a2e584b19b558fcf",
+    "tiktok": "6b2d1abdb187c1e57cc24bd3",
+    "facebook": "6b2d1abdf2806e55d404fabe",
+    "youtube": "6b2d1abdb187c1e57cc24bd5"
+   }
   }
  ]
 }
