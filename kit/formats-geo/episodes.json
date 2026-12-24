@@ -1,0 +1,1671 @@
+{
+ "titres": {
+  "zoom": "Devine le pays avant la fin du zoom !",
+  "ville": "Devine la ville en 5 secondes !",
+  "vraifaux": "Vrai ou faux : spécial géographie",
+  "grand": "Lequel est le plus grand ?",
+  "intrus": "Trouve l'intrus en 6 secondes !",
+  "manquant": "Quel pays a disparu de la carte ?"
+ },
+ "legendes": {
+  "zoom": "Devine le pays avant la fin du zoom ! Et toi, quel est ton score ?",
+  "ville": "Devine la ville en 5 secondes ! Et toi, combien de villes as-tu trouvées ?",
+  "vraifaux": "Vrai ou faux : spécial géographie. Et toi, combien de bonnes réponses ?",
+  "grand": "Lequel est le plus grand ? Et toi, combien de bonnes réponses ?",
+  "intrus": "Trouve l'intrus en 6 secondes ! Et toi, combien d'intrus as-tu trouvés ?",
+  "manquant": "Quel pays a disparu de la carte ? Et toi, combien de pays as-tu trouvés ?"
+ },
+ "zoom": [
+  {
+   "num": 1,
+   "items": [
+    {
+     "c": "ITA",
+     "de": [
+      15.0,
+      37.75
+     ]
+    },
+    {
+     "c": "EGY",
+     "de": [
+      32.6,
+      25.9
+     ]
+    },
+    {
+     "c": "TUR",
+     "de": [
+      42.9,
+      38.6
+     ]
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "items": [
+    {
+     "c": "GBR",
+     "de": [
+      -5.0,
+      50.3
+     ]
+    },
+    {
+     "c": "MDG",
+     "de": [
+      46.3,
+      -15.9
+     ]
+    },
+    {
+     "c": "CHL",
+     "de": [
+      -70.6,
+      -53.2
+     ]
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "items": [
+    {
+     "c": "ESP",
+     "de": [
+      -5.4,
+      36.3
+     ]
+    },
+    {
+     "c": "NZL",
+     "de": [
+      174.06,
+      -39.3
+     ]
+    },
+    {
+     "c": "KAZ",
+     "de": [
+      74.0,
+      46.4
+     ]
+    }
+   ]
+  }
+ ],
+ "ville": [
+  {
+   "num": 1,
+   "items": [
+    {
+     "n": "Paris",
+     "c": "FRA",
+     "pos": [
+      2.35,
+      48.86
+     ],
+     "i": "La Ville Lumière",
+     "z": 34
+    },
+    {
+     "n": "Le Caire",
+     "c": "EGY",
+     "pos": [
+      31.24,
+      30.04
+     ],
+     "i": "Aux portes des pyramides",
+     "z": 34
+    },
+    {
+     "n": "New York",
+     "c": "USA",
+     "pos": [
+      -74.0,
+      40.71
+     ],
+     "i": "La Grosse Pomme",
+     "z": 34
+    },
+    {
+     "n": "Istanbul",
+     "c": "TUR",
+     "pos": [
+      28.98,
+      41.01
+     ],
+     "i": "À cheval sur deux continents",
+     "z": 34
+    },
+    {
+     "n": "Rio de Janeiro",
+     "c": "BRA",
+     "pos": [
+      -43.2,
+      -22.91
+     ],
+     "i": "Au pied du Corcovado",
+     "z": 34
+    },
+    {
+     "n": "Singapour",
+     "c": "SGP",
+     "pos": [
+      103.85,
+      1.29
+     ],
+     "i": "Une ville, une île, un pays",
+     "z": 40
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "items": [
+    {
+     "n": "Londres",
+     "c": "GBR",
+     "pos": [
+      -0.13,
+      51.51
+     ],
+     "i": "Au bord de la Tamise",
+     "z": 34
+    },
+    {
+     "n": "Rome",
+     "c": "ITA",
+     "pos": [
+      12.5,
+      41.9
+     ],
+     "i": "La Ville éternelle",
+     "z": 34
+    },
+    {
+     "n": "Dubaï",
+     "c": "ARE",
+     "pos": [
+      55.27,
+      25.2
+     ],
+     "i": "La plus haute tour du monde",
+     "z": 34
+    },
+    {
+     "n": "Sydney",
+     "c": "AUS",
+     "pos": [
+      151.21,
+      -33.87
+     ],
+     "i": "Un opéra face au port",
+     "z": 34
+    },
+    {
+     "n": "Le Cap",
+     "c": "ZAF",
+     "pos": [
+      18.42,
+      -33.93
+     ],
+     "i": "Au pied de la montagne de la Table",
+     "z": 34
+    },
+    {
+     "n": "Vancouver",
+     "c": "CAN",
+     "pos": [
+      -123.12,
+      49.28
+     ],
+     "i": "Entre le Pacifique et les Rocheuses",
+     "z": 34
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "items": [
+    {
+     "n": "Tokyo",
+     "c": "JPN",
+     "pos": [
+      139.69,
+      35.69
+     ],
+     "i": "Autrefois appelée Edo",
+     "z": 34
+    },
+    {
+     "n": "Lisbonne",
+     "c": "PRT",
+     "pos": [
+      -9.14,
+      38.72
+     ],
+     "i": "À l'embouchure du Tage",
+     "z": 34
+    },
+    {
+     "n": "Athènes",
+     "c": "GRC",
+     "pos": [
+      23.73,
+      37.98
+     ],
+     "i": "Dominée par l'Acropole",
+     "z": 34
+    },
+    {
+     "n": "Mexico",
+     "c": "MEX",
+     "pos": [
+      -99.13,
+      19.43
+     ],
+     "i": "Bâtie sur un ancien lac",
+     "z": 34
+    },
+    {
+     "n": "Nairobi",
+     "c": "KEN",
+     "pos": [
+      36.82,
+      -1.29
+     ],
+     "i": "Un parc national à ses portes",
+     "z": 34
+    },
+    {
+     "n": "Reykjavik",
+     "c": "ISL",
+     "pos": [
+      -21.9,
+      64.15
+     ],
+     "i": "La capitale la plus au nord",
+     "z": 34
+    }
+   ]
+  }
+ ],
+ "vraifaux": [
+  {
+   "num": 1,
+   "items": [
+    {
+     "q": [
+      "ISTANBUL EST LA CAPITALE",
+      "*DE LA TURQUIE*"
+     ],
+     "r": 0,
+     "e": [
+      "La capitale est Ankara"
+     ],
+     "cam": [
+      35.2,
+      39,
+      42
+     ],
+     "codes": [
+      "TUR"
+     ],
+     "pins": [
+      [
+       28.98,
+       41.01
+      ]
+     ]
+    },
+    {
+     "q": [
+      "LE SOUDAN A PLUS DE PYRAMIDES",
+      "*QUE L'ÉGYPTE*"
+     ],
+     "r": 1,
+     "e": [
+      "Plus de 200 au Soudan,",
+      "un peu plus de 100 en Égypte"
+     ],
+     "cam": [
+      30,
+      20.5,
+      26
+     ],
+     "codes": [
+      "SDN",
+      "EGY"
+     ]
+    },
+    {
+     "q": [
+      "LE SAHARA EST LE PLUS GRAND",
+      "*DÉSERT DU MONDE*"
+     ],
+     "r": 0,
+     "e": [
+      "C'est l'Antarctique : il n'y pleut",
+      "ou n'y neige presque jamais"
+     ],
+     "cam": [
+      12,
+      22,
+      17
+     ]
+    },
+    {
+     "q": [
+      "L'AUSTRALIE EST PLUS LARGE",
+      "*QUE LA LUNE*"
+     ],
+     "r": 1,
+     "e": [
+      "Environ 4 000 km de large,",
+      "contre 3 474 km pour la Lune"
+     ],
+     "cam": [
+      134,
+      -27,
+      23
+     ],
+     "codes": [
+      "AUS"
+     ]
+    },
+    {
+     "q": [
+      "LA PLUS LONGUE FRONTIÈRE",
+      "DE LA FRANCE EST AVEC *LE BRÉSIL*"
+     ],
+     "r": 1,
+     "e": [
+      "730 km, en Guyane française"
+     ],
+     "cam": [
+      -52.8,
+      3.6,
+      95
+     ],
+     "codes": [
+      "FRA",
+      "BRA"
+     ],
+     "tout": true
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "items": [
+    {
+     "q": [
+      "LA CAPITALE DE L'AUSTRALIE",
+      "*EST SYDNEY*"
+     ],
+     "r": 0,
+     "e": [
+      "La capitale est Canberra"
+     ],
+     "cam": [
+      134,
+      -27,
+      23
+     ],
+     "codes": [
+      "AUS"
+     ],
+     "pins": [
+      [
+       151.21,
+       -33.87
+      ]
+     ]
+    },
+    {
+     "q": [
+      "LE NIL TRAVERSE",
+      "*L'ÉQUATEUR*"
+     ],
+     "r": 1,
+     "e": [
+      "Le Nil Blanc sort du lac Victoria,",
+      "à cheval sur l'équateur"
+     ],
+     "cam": [
+      32,
+      6,
+      20
+     ]
+    },
+    {
+     "q": [
+      "LE GROENLAND EST AUSSI GRAND",
+      "*QUE L'AFRIQUE*"
+     ],
+     "r": 0,
+     "e": [
+      "L'Afrique est environ",
+      "14 fois plus grande"
+     ],
+     "cam": [
+      -41,
+      72,
+      26
+     ],
+     "codes": [
+      "GRL"
+     ]
+    },
+    {
+     "q": [
+      "ROME EST PLUS AU NORD",
+      "*QUE NEW YORK*"
+     ],
+     "r": 1,
+     "e": [
+      "Rome : 41,9° nord",
+      "New York : 40,7° nord"
+     ],
+     "cam": [
+      12.5,
+      42.5,
+      60
+     ],
+     "codes": [
+      "ITA"
+     ],
+     "pins": [
+      [
+       12.5,
+       41.9
+      ]
+     ]
+    },
+    {
+     "q": [
+      "LA TURQUIE EST SUR",
+      "*DEUX CONTINENTS*"
+     ],
+     "r": 1,
+     "e": [
+      "Une petite partie est en Europe,",
+      "à l'ouest du Bosphore"
+     ],
+     "cam": [
+      32,
+      39.5,
+      48
+     ],
+     "codes": [
+      "TUR"
+     ]
+    }
+   ]
+  }
+ ],
+ "grand": [
+  {
+   "num": 1,
+   "items": [
+    {
+     "a": "ESP",
+     "b": "SWE",
+     "ka": 505370,
+     "kb": 450295
+    },
+    {
+     "a": "JPN",
+     "b": "DEU",
+     "ka": 377915,
+     "kb": 357022
+    },
+    {
+     "a": "FRA",
+     "b": "MDG",
+     "ka": 551500,
+     "kb": 587041,
+     "na": "France (métropole)"
+    },
+    {
+     "a": "GRL",
+     "b": "DZA",
+     "ka": 2166086,
+     "kb": 2381741
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "items": [
+    {
+     "a": "GBR",
+     "b": "NZL",
+     "ka": 243610,
+     "kb": 268838
+    },
+    {
+     "a": "MNG",
+     "b": "PER",
+     "ka": 1564116,
+     "kb": 1285216
+    },
+    {
+     "a": "ISL",
+     "b": "CUB",
+     "ka": 103000,
+     "kb": 110860
+    },
+    {
+     "a": "KAZ",
+     "b": "ARG",
+     "ka": 2724900,
+     "kb": 2780400
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "items": [
+    {
+     "a": "POL",
+     "b": "ITA",
+     "ka": 312685,
+     "kb": 301340
+    },
+    {
+     "a": "TUR",
+     "b": "CHL",
+     "ka": 783562,
+     "kb": 756102
+    },
+    {
+     "a": "KEN",
+     "b": "THA",
+     "ka": 580367,
+     "kb": 513120
+    },
+    {
+     "a": "FIN",
+     "b": "VNM",
+     "ka": 338145,
+     "kb": 331210
+    }
+   ]
+  }
+ ],
+ "intrus": [
+  {
+   "num": 1,
+   "items": [
+    {
+     "q": [
+      "UN SEUL PAYS",
+      "*N'A PAS ACCÈS À LA MER*"
+     ],
+     "c": [
+      "PRT",
+      "GRC",
+      "AUT",
+      "HRV"
+     ],
+     "x": "AUT",
+     "e": [
+      "L'Autriche est entourée",
+      "de 8 pays"
+     ]
+    },
+    {
+     "q": [
+      "UN SEUL PAYS",
+      "*N'EST PAS EN AFRIQUE*"
+     ],
+     "c": [
+      "AGO",
+      "GAB",
+      "ZMB",
+      "PRY"
+     ],
+     "x": "PRY",
+     "e": [
+      "Le Paraguay est",
+      "en Amérique du Sud"
+     ]
+    },
+    {
+     "q": [
+      "UN SEUL PAYS",
+      "*N'EST PAS UNE ÎLE*"
+     ],
+     "c": [
+      "URY",
+      "LKA",
+      "CUB",
+      "ISL"
+     ],
+     "x": "URY",
+     "e": [
+      "Il est entre l'Argentine",
+      "et le Brésil"
+     ]
+    },
+    {
+     "q": [
+      "UN SEUL PAYS NE TOUCHE PAS",
+      "*L'ÉQUATEUR*"
+     ],
+     "c": [
+      "KEN",
+      "PER",
+      "ECU",
+      "GAB"
+     ],
+     "x": "PER",
+     "e": [
+      "Le Pérou s'arrête",
+      "juste au sud de la ligne"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "items": [
+    {
+     "q": [
+      "UN SEUL PAYS",
+      "*N'EST PAS EN ASIE*"
+     ],
+     "c": [
+      "LAO",
+      "MNG",
+      "NAM",
+      "NPL"
+     ],
+     "x": "NAM",
+     "e": [
+      "La Namibie est",
+      "en Afrique australe"
+     ]
+    },
+    {
+     "q": [
+      "UN SEUL PAYS",
+      "*N'A PAS ACCÈS À LA MER*"
+     ],
+     "c": [
+      "COL",
+      "BOL",
+      "CHL",
+      "URY"
+     ],
+     "x": "BOL",
+     "e": [
+      "La Bolivie est enclavée,",
+      "comme le Paraguay"
+     ]
+    },
+    {
+     "q": [
+      "UN SEUL PAYS EST DANS",
+      "*L'HÉMISPHÈRE SUD*"
+     ],
+     "c": [
+      "NGA",
+      "TCD",
+      "ETH",
+      "ZMB"
+     ],
+     "x": "ZMB",
+     "e": [
+      "La Zambie est tout entière",
+      "au sud de l'équateur"
+     ]
+    },
+    {
+     "q": [
+      "UN SEUL PAYS N'EST PAS DANS",
+      "*L'UNION EUROPÉENNE*"
+     ],
+     "c": [
+      "SWE",
+      "NOR",
+      "FIN",
+      "DNK"
+     ],
+     "x": "NOR",
+     "e": [
+      "Les Norvégiens ont dit non",
+      "en 1972 et en 1994"
+     ]
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "items": [
+    {
+     "q": [
+      "UN SEUL PAYS",
+      "*N'EST PAS EN EUROPE*"
+     ],
+     "c": [
+      "ROU",
+      "TUN",
+      "BGR",
+      "HUN"
+     ],
+     "x": "TUN",
+     "e": [
+      "La Tunisie est",
+      "en Afrique du Nord"
+     ]
+    },
+    {
+     "q": [
+      "UN SEUL PAYS",
+      "*N'A PAS ACCÈS À LA MER*"
+     ],
+     "c": [
+      "VNM",
+      "THA",
+      "LAO",
+      "KHM"
+     ],
+     "x": "LAO",
+     "e": [
+      "C'est le seul",
+      "d'Asie du Sud-Est"
+     ]
+    },
+    {
+     "q": [
+      "UN SEUL PAYS NE TOUCHE PAS",
+      "*LE BRÉSIL*"
+     ],
+     "c": [
+      "PER",
+      "URY",
+      "ECU",
+      "COL"
+     ],
+     "x": "ECU",
+     "e": [
+      "Avec le Chili, c'est l'un des deux",
+      "d'Amérique du Sud"
+     ]
+    },
+    {
+     "q": [
+      "UN SEUL PAYS",
+      "*N'A PAS DE ROI*"
+     ],
+     "c": [
+      "ESP",
+      "FIN",
+      "DNK",
+      "SWE"
+     ],
+     "x": "FIN",
+     "e": [
+      "La Finlande est",
+      "une république"
+     ]
+    }
+   ]
+  }
+ ],
+ "manquant": [
+  {
+   "num": 1,
+   "items": [
+    {
+     "c": "ESP"
+    },
+    {
+     "c": "DEU"
+    },
+    {
+     "c": "EGY"
+    },
+    {
+     "c": "COL"
+    },
+    {
+     "c": "ZMB"
+    },
+    {
+     "c": "LAO"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "items": [
+    {
+     "c": "ITA"
+    },
+    {
+     "c": "BRA"
+    },
+    {
+     "c": "POL"
+    },
+    {
+     "c": "THA"
+    },
+    {
+     "c": "TZA"
+    },
+    {
+     "c": "PRY"
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "items": [
+    {
+     "c": "FRA"
+    },
+    {
+     "c": "PER"
+    },
+    {
+     "c": "NGA"
+    },
+    {
+     "c": "IRN"
+    },
+    {
+     "c": "AUT"
+    },
+    {
+     "c": "GAB"
+    }
+   ]
+  }
+ ],
+ "trajet": [
+  {
+   "num": 1,
+   "titre": "Du Portugal à Singapour sans bateau ni avion ?",
+   "legende": "Du Portugal à Singapour sans bateau ni avion ? Et toi, tu tenterais le voyage ?",
+   "court": "LISBONNE → SINGAPOUR",
+   "fin": [
+    "TU TENTERAIS *LE VOYAGE* ?"
+   ],
+   "route": [
+    [
+     -9.14,
+     38.72
+    ],
+    [
+     -3.7,
+     40.42
+    ],
+    [
+     2.35,
+     48.86
+    ],
+    [
+     16.37,
+     48.2
+    ],
+    [
+     19.04,
+     47.5
+    ],
+    [
+     23.32,
+     42.7
+    ],
+    [
+     28.98,
+     41.01
+    ],
+    [
+     32.85,
+     39.93
+    ],
+    [
+     44.0,
+     39.6
+    ],
+    [
+     51.4,
+     35.7
+    ],
+    [
+     59.6,
+     36.3
+    ],
+    [
+     64.4,
+     39.77
+    ],
+    [
+     69.24,
+     41.3
+    ],
+    [
+     76.9,
+     43.25
+    ],
+    [
+     87.6,
+     43.8
+    ],
+    [
+     103.8,
+     36.06
+    ],
+    [
+     102.7,
+     25.04
+    ],
+    [
+     102.6,
+     17.97
+    ],
+    [
+     100.5,
+     13.75
+    ],
+    [
+     99.3,
+     9.1
+    ],
+    [
+     101.7,
+     3.14
+    ],
+    [
+     103.76,
+     1.46
+    ],
+    [
+     103.85,
+     1.29
+    ]
+   ],
+   "items": [
+    {
+     "d": 4.5,
+     "cam": [
+      47,
+      27,
+      11.2,
+      0.74
+     ],
+     "t": [
+      "DE LISBONNE",
+      "À *SINGAPOUR*",
+      "SANS BATEAU NI AVION ?"
+     ],
+     "route": 0,
+     "pins": [
+      [
+       -9.14,
+       38.72,
+       "Lisbonne"
+      ],
+      [
+       103.85,
+       1.29,
+       "Singapour"
+      ]
+     ]
+    },
+    {
+     "d": 5,
+     "cam": [
+      8,
+      45,
+      24
+     ],
+     "t": [
+      "ON TRAVERSE",
+      "*L'EUROPE*"
+     ],
+     "route": 5,
+     "h": "LE DÉPART"
+    },
+    {
+     "d": 5.5,
+     "cam": [
+      29.5,
+      40.6,
+      100
+     ],
+     "t": [
+      "PONTS ET TUNNELS",
+      "MÈNENT *EN ASIE*"
+     ],
+     "route": 6,
+     "h": "1er OBSTACLE",
+     "pins": [
+      [
+       28.98,
+       41.01,
+       "Le Bosphore"
+      ]
+     ]
+    },
+    {
+     "d": 6,
+     "cam": [
+      51,
+      39,
+      34
+     ],
+     "t": [
+      "AUCUN PONT : ON LA",
+      "*CONTOURNE PAR LE SUD*"
+     ],
+     "route": 10,
+     "h": "2e OBSTACLE",
+     "pins": [
+      [
+       50.8,
+       41.5,
+       "Mer Caspienne"
+      ]
+     ]
+    },
+    {
+     "d": 6,
+     "cam": [
+      79,
+      40,
+      27
+     ],
+     "t": [
+      "ON PASSE AU NORD",
+      "*DES MONTAGNES*"
+     ],
+     "route": 14,
+     "h": "3e OBSTACLE",
+     "pins": [
+      [
+       79.5,
+       42.0,
+       "Tian Shan"
+      ]
+     ]
+    },
+    {
+     "d": 6,
+     "cam": [
+      102,
+      27,
+      28
+     ],
+     "t": [
+      "DEPUIS 2021, UN TRAIN",
+      "RELIE LA CHINE *AU LAOS*"
+     ],
+     "route": 17,
+     "h": "LE RACCOURCI"
+    },
+    {
+     "d": 5.5,
+     "cam": [
+      102.5,
+      8,
+      36
+     ],
+     "t": [
+      "CAP AU SUD PAR",
+      "*LA THAÏLANDE ET LA MALAISIE*"
+     ],
+     "route": 20,
+     "h": "LA DERNIÈRE LIGNE DROITE"
+    },
+    {
+     "d": 6,
+     "cam": [
+      103.8,
+      1.6,
+      190
+     ],
+     "t": [
+      "UNE DIGUE-ROUTE DE 1 KM",
+      "MÈNE À *SINGAPOUR*"
+     ],
+     "route": 22,
+     "h": "DERNIER OBSTACLE : UNE ÎLE",
+     "pins": [
+      [
+       103.77,
+       1.45,
+       "La digue de Johor"
+      ]
+     ]
+    },
+    {
+     "d": 5.5,
+     "cam": [
+      47,
+      27,
+      11.2,
+      0.74
+     ],
+     "t": [
+      "*EN THÉORIE*, OUI !",
+      "PLUS DE 15 000 KM (CALCUL)"
+     ],
+     "route": 22,
+     "h": "VERDICT"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "De l'Alaska à la Terre de Feu par la route ?",
+   "legende": "De l'Alaska à la Terre de Feu par la route ? Et toi, tu tenterais le voyage ?",
+   "court": "ALASKA → TERRE DE FEU",
+   "fin": [
+    "TU TENTERAIS *LE VOYAGE* ?"
+   ],
+   "route": [
+    [
+     -148.5,
+     70.2
+    ],
+    [
+     -147.7,
+     64.8
+    ],
+    [
+     -135.05,
+     60.72
+    ],
+    [
+     -122,
+     55.8
+    ],
+    [
+     -114.07,
+     51.05
+    ],
+    [
+     -104.99,
+     39.74
+    ],
+    [
+     -99.5,
+     27.5
+    ],
+    [
+     -99.13,
+     19.43
+    ],
+    [
+     -90.5,
+     14.6
+    ],
+    [
+     -84.09,
+     9.93
+    ],
+    [
+     -79.5,
+     9.0
+    ],
+    [
+     -77.7,
+     8.1
+    ],
+    [
+     -76.7,
+     7.9
+    ],
+    [
+     -75.56,
+     6.25
+    ],
+    [
+     -78.5,
+     -0.2
+    ],
+    [
+     -77.04,
+     -12.05
+    ],
+    [
+     -70.4,
+     -18.5
+    ],
+    [
+     -70.65,
+     -33.45
+    ],
+    [
+     -71.3,
+     -41.1
+    ],
+    [
+     -69.2,
+     -51.6
+    ],
+    [
+     -69.5,
+     -52.5
+    ],
+    [
+     -68.3,
+     -54.8
+    ]
+   ],
+   "items": [
+    {
+     "d": 4.5,
+     "cam": [
+      -95,
+      10,
+      11.5
+     ],
+     "t": [
+      "DE L'ALASKA",
+      "*À LA TERRE DE FEU*",
+      "PAR LA ROUTE ?"
+     ],
+     "route": 0,
+     "pins": [
+      [
+       -68.3,
+       -54.8,
+       "Ushuaïa"
+      ]
+     ]
+    },
+    {
+     "d": 6,
+     "cam": [
+      -122,
+      55,
+      17
+     ],
+     "t": [
+      "ON TRAVERSE L'ALASKA",
+      "*ET LE CANADA*"
+     ],
+     "route": 5,
+     "h": "LE DÉPART"
+    },
+    {
+     "d": 6,
+     "cam": [
+      -92,
+      18,
+      25
+     ],
+     "t": [
+      "LA ROUTE PANAMÉRICAINE",
+      "*DESCEND VERS LE SUD*"
+     ],
+     "route": 10,
+     "h": "TOUT VA BIEN"
+    },
+    {
+     "d": 7,
+     "cam": [
+      -77.7,
+      8.2,
+      120
+     ],
+     "t": [
+      "ENVIRON 100 KM DE JUNGLE",
+      "*SANS AUCUNE ROUTE*"
+     ],
+     "route": 11,
+     "h": "L'OBSTACLE",
+     "pins": [
+      [
+       -77.6,
+       8.0,
+       "Le bouchon du Darién"
+      ]
+     ]
+    },
+    {
+     "d": 6,
+     "cam": [
+      -74,
+      -18,
+      17
+     ],
+     "t": [
+      "DE LA COLOMBIE AU CHILI,",
+      "*LA ROUTE REPREND*"
+     ],
+     "route": 18,
+     "h": "APRÈS LE DARIÉN"
+    },
+    {
+     "d": 6,
+     "cam": [
+      -69.5,
+      -53.2,
+      95
+     ],
+     "t": [
+      "LA TERRE DE FEU EST UNE ÎLE :",
+      "*IL FAUT UN BAC*"
+     ],
+     "route": 21,
+     "h": "DERNIER OBSTACLE",
+     "pins": [
+      [
+       -69.5,
+       -52.5,
+       "Détroit de Magellan"
+      ]
+     ]
+    },
+    {
+     "d": 5.5,
+     "cam": [
+      -95,
+      10,
+      11.5
+     ],
+     "t": [
+      "NON : LA ROUTE EST",
+      "*COUPÉE AU PANAMA*"
+     ],
+     "route": 21,
+     "h": "VERDICT"
+    }
+   ]
+  }
+ ],
+ "frontiere": [
+  {
+   "num": 1,
+   "titre": "Pourquoi la Namibie a-t-elle un bras ?",
+   "legende": "Pourquoi la Namibie a-t-elle un bras ? Et toi, tu connais une frontière plus bizarre ?",
+   "court": "UNE FRONTIÈRE BIZARRE",
+   "fin": [
+    "TU CONNAIS UNE FRONTIÈRE",
+    "*PLUS BIZARRE* ?"
+   ],
+   "items": [
+    {
+     "d": 4.5,
+     "cam": [
+      19,
+      -21,
+      46
+     ],
+     "t": [
+      "POURQUOI",
+      "*LA NAMIBIE*",
+      "A-T-ELLE *UN BRAS* ?"
+     ],
+     "codes": [
+      "NAM"
+     ]
+    },
+    {
+     "d": 5.5,
+     "cam": [
+      22.7,
+      -17.9,
+      105
+     ],
+     "t": [
+      "450 KM DE LONG,",
+      "*32 KM* AU PLUS ÉTROIT"
+     ],
+     "codes": [
+      "NAM"
+     ],
+     "h": "LA BANDE DE CAPRIVI"
+    },
+    {
+     "d": 5,
+     "cam": [
+      17.5,
+      -21,
+      40
+     ],
+     "t": [
+      "CE TERRITOIRE EST ALORS",
+      "*UNE COLONIE ALLEMANDE*"
+     ],
+     "codes": [
+      "NAM"
+     ],
+     "h": "EN 1890"
+    },
+    {
+     "d": 6,
+     "cam": [
+      25,
+      -17.6,
+      80
+     ],
+     "t": [
+      "BERLIN VEUT ATTEINDRE",
+      "*LE ZAMBÈZE*"
+     ],
+     "codes": [
+      "NAM"
+     ],
+     "fleuve": "Zambezi",
+     "h": "LE BUT"
+    },
+    {
+     "d": 5.5,
+     "cam": [
+      29,
+      -17,
+      30
+     ],
+     "t": [
+      "POUR REJOINDRE",
+      "*L'OCÉAN INDIEN*"
+     ],
+     "codes": [
+      "NAM"
+     ],
+     "fleuve": "Zambezi",
+     "h": "LE RÊVE",
+     "pins": [
+      [
+       37.5,
+       -18.9,
+       "Océan Indien"
+      ]
+     ]
+    },
+    {
+     "d": 5.5,
+     "cam": [
+      25,
+      -17.9,
+      90
+     ],
+     "t": [
+      "LE ROYAUME-UNI CÈDE LA BANDE",
+      "PAR *UN TRAITÉ*"
+     ],
+     "codes": [
+      "NAM"
+     ],
+     "h": "1er JUILLET 1890"
+    },
+    {
+     "d": 6.5,
+     "cam": [
+      25.5,
+      -17.9,
+      180
+     ],
+     "t": [
+      "LES *CHUTES VICTORIA*",
+      "BARRENT LE FLEUVE"
+     ],
+     "codes": [
+      "NAM"
+     ],
+     "fleuve": "Zambezi",
+     "h": "LE PROBLÈME",
+     "pins": [
+      [
+       25.86,
+       -17.92,
+       "Chutes Victoria"
+      ]
+     ]
+    },
+    {
+     "d": 5.5,
+     "cam": [
+      19,
+      -21,
+      46
+     ],
+     "t": [
+      "LE FLEUVE EST IMPRATICABLE,",
+      "*LE BRAS EST RESTÉ*"
+     ],
+     "codes": [
+      "NAM"
+     ],
+     "h": "LE RÉSULTAT"
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "titre": "Pourquoi la Gambie est-elle si fine ?",
+   "legende": "Pourquoi la Gambie est-elle si fine ? Et toi, tu connais une frontière plus bizarre ?",
+   "court": "UNE FRONTIÈRE BIZARRE",
+   "fin": [
+    "TU CONNAIS UNE FRONTIÈRE",
+    "*PLUS BIZARRE* ?"
+   ],
+   "items": [
+    {
+     "d": 4.5,
+     "cam": [
+      -15.3,
+      13.5,
+      150
+     ],
+     "t": [
+      "POURQUOI",
+      "*LA GAMBIE*",
+      "EST-ELLE *SI FINE* ?"
+     ],
+     "codes": [
+      "GMB"
+     ]
+    },
+    {
+     "d": 6,
+     "cam": [
+      -14.8,
+      14.3,
+      95
+     ],
+     "t": [
+      "UN SEUL PAYS VOISIN :",
+      "*LE SÉNÉGAL*"
+     ],
+     "codes": [
+      "GMB"
+     ],
+     "h": "PRESQUE ENTOURÉE"
+    },
+    {
+     "d": 6,
+     "cam": [
+      -15.3,
+      13.5,
+      170
+     ],
+     "t": [
+      "MOINS DE 50 KM DE LARGE",
+      "*SUR PRESQUE TOUT LE PAYS*"
+     ],
+     "codes": [
+      "GMB"
+     ],
+     "h": "UNE BANDE DE TERRE"
+    },
+    {
+     "d": 6,
+     "cam": [
+      -15.0,
+      13.5,
+      170
+     ],
+     "t": [
+      "LE PAYS SUIT",
+      "*LE FLEUVE GAMBIE*"
+     ],
+     "codes": [
+      "GMB"
+     ],
+     "fleuve": "Gambia",
+     "h": "L'EXPLICATION"
+    },
+    {
+     "d": 6.5,
+     "cam": [
+      -15.3,
+      13.7,
+      120
+     ],
+     "t": [
+      "LONDRES TIENT LE FLEUVE,",
+      "*PARIS LES TERRES AUTOUR*"
+     ],
+     "codes": [
+      "GMB"
+     ],
+     "fleuve": "Gambia",
+     "h": "AU XIXe SIÈCLE"
+    },
+    {
+     "d": 6,
+     "cam": [
+      -15.3,
+      13.5,
+      150
+     ],
+     "t": [
+      "LA FRANCE ET LE ROYAUME-UNI",
+      "*TRACENT LA FRONTIÈRE*"
+     ],
+     "codes": [
+      "GMB"
+     ],
+     "h": "EN 1889"
+    },
+    {
+     "d": 5.5,
+     "cam": [
+      -14.8,
+      14.3,
+      80
+     ],
+     "t": [
+      "C'EST LE PLUS PETIT PAYS",
+      "*DE L'AFRIQUE CONTINENTALE*"
+     ],
+     "codes": [
+      "GMB"
+     ],
+     "h": "LE RÉSULTAT"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "episodes": [
+  {
+   "format": "zoom",
+   "num": 1,
+   "date": null,
+   "fichier": "neuronesat/formats-geo/zoom-01.mp4",
+   "publie": false,
+   "ids_buffer": {}
+  },
+  {
+   "format": "grand",
+   "num": 1,
+   "date": null,
+   "fichier": "neuronesat/formats-geo/grand-01.mp4",
+   "publie": false,
+   "ids_buffer": {}
+  },
+  {
+   "format": "vraifaux",
+   "num": 1,
+   "date": null,
+   "fichier": "neuronesat/formats-geo/vraifaux-01.mp4",
+   "publie": false,
+   "ids_buffer": {}
+  },
+  {
+   "format": "ville",
+   "num": 1,
+   "date": null,
+   "fichier": "neuronesat/formats-geo/ville-01.mp4",
+   "publie": false,
+   "ids_buffer": {}
+  },
+  {
+   "format": "manquant",
+   "num": 1,
+   "date": null,
+   "fichier": "neuronesat/formats-geo/manquant-01.mp4",
+   "publie": false,
+   "ids_buffer": {}
+  },
+  {
+   "format": "trajet",
+   "num": 1,
+   "date": null,
+   "fichier": "neuronesat/formats-geo/trajet-01.mp4",
+   "publie": false,
+   "ids_buffer": {}
+  },
+  {
+   "format": "intrus",
+   "num": 1,
+   "date": null,
+   "fichier": "neuronesat/formats-geo/intrus-01.mp4",
+   "publie": false,
+   "ids_buffer": {}
+  },
+  {
+   "format": "frontiere",
+   "num": 1,
+   "date": null,
+   "fichier": "neuronesat/formats-geo/frontiere-01.mp4",
+   "publie": false,
+   "ids_buffer": {}
+  }
+ ]
+}
