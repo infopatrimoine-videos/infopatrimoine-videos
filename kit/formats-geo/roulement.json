@@ -1,4 +1,4 @@
 {
- "ordre": ["devine", "zoom", "grand", "vraifaux", "ville", "manquant", "trajet", "intrus", "frontiere"],
- "dernier": {"format": "devine", "date": "2026-12-24", "creneau": "soir"}
+ "ordre": ["devine", "zoom", "grand", "vraifaux", "supprimait", "ville", "manquant", "trajet", "intrus", "frontiere", "zoom", "devine", "vraifaux", "grand", "ville", "supprimait", "trajet", "manquant", "frontiere", "intrus"],
+ "dernier": {"position": 0, "format": "devine", "date": "2026-12-24", "creneau": "soir"}
 }

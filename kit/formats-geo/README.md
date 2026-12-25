@@ -13,7 +13,8 @@ Demande de Tomas du 24/12/2026 : 8 nouveaux formats courts dans le roulement. Vi
 | frontiere | Pourquoi cette frontière est bizarre ? | récit : l'origine d'un tracé |
 
 ## Roulement (roulement.json)
-Demande de Tomas du 25/12/2026 : les DEUX créneaux (8 h et 17 h) suivent ce roulement, et « Et si on supprimait … ? » est arrêté. `ordre` = 9 formats : « devine » (Devine le pays, kit/devine-pays) et les 8 formats du tableau. `dernier` = dernier format publié, avec sa date et son créneau (matin ou soir). Format suivant = celui qui suit `dernier.format` dans `ordre` (retour au début après le dernier). Après chaque publication, mettre `dernier` à jour. Le roulement avance de 2 formats par jour : un format revient tous les 4 à 5 jours, une fois le matin, une fois le soir.
+Demandes de Tomas du 25/12/2026 : les DEUX créneaux (8 h et 17 h) suivent ce roulement de 10 concepts : les 8 formats du tableau, « devine » (Devine le pays, kit/devine-pays) et « supprimait » (Et si on supprimait … ?, kit/neuronesat, avec voix off et photos). « supprimait » ne passe qu'à son tour, plus tous les matins.
+`ordre` = 20 créneaux, soit 2 tours : au 2e tour, les formats du matin passent le soir et inversement. `dernier` = dernière publication (position dans `ordre` en partant de 0, format, date, créneau matin ou soir). Prochain format = `ordre[position + 1]` (retour à 0 après 19). Après chaque publication, mettre `dernier` à jour.
 
 ## Fabriquer (dans /home/claude/geo, après `bash kit/formats-geo/setup.sh`)
 1. Numéro N = plus grand num de ce format ayant publie = true dans historique.json, + 1 (1 si aucun). Si l'épisode N n'existe pas dans episodes.py, l'écrire (voir plus bas).
