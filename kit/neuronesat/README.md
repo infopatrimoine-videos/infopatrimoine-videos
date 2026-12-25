@@ -57,5 +57,5 @@ Format validé par Tomas le 21/12/2026. Une vidéo verticale de géographie, ent
 - Buffer refuse plus d'une publication YouTube par jour sur cette chaîne (constaté les 21 et 22/12/2026) : la 2e et la 3e vidéo du jour échouent sur YouTube.
 - Pays loin de l'équateur : corrige l'écrasement de la carte (x × cos(latitude)), voir `exemples/islande_prep.py`.
 
-## Roulement du créneau de 17 h (demande de Tomas du 24/12/2026, remplace celle du 23/12)
-- Le soir, 10 formats tournent, un par jour : « Devine le pays », les 8 formats de kit/formats-geo et « Et si on supprimait … ? ». L'ordre et le dernier format publié sont dans kit/formats-geo/roulement.json (voir kit/formats-geo/README.md). Le matin reste toujours « Et si on supprimait … ? ».
+## Format arrêté (demande de Tomas du 25/12/2026)
+- « Et si on supprimait … ? » n'est plus publié. Les créneaux de 8 h et 17 h suivent le roulement de kit/formats-geo/roulement.json (voir kit/formats-geo/README.md). Ce dossier est gardé pour ses outils (helpers.py, setup.sh), dont les autres formats se servent : ne pas le supprimer.

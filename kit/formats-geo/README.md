@@ -1,4 +1,4 @@
-# Formats géo (NeuroneSat, créneau de 17 h)
+# Formats géo (NeuroneSat, créneaux de 8 h et 17 h)
 Demande de Tomas du 24/12/2026 : 8 nouveaux formats courts dans le roulement. Vidéos verticales de 38 à 60 s, même habillage que « Devine le pays », sans voix off, avec musique et bruitages. Fin : « ET TOI ? … DIS-LE EN COMMENTAIRE ».
 
 | code | format | contenu |
@@ -13,7 +13,7 @@ Demande de Tomas du 24/12/2026 : 8 nouveaux formats courts dans le roulement. Vi
 | frontiere | Pourquoi cette frontière est bizarre ? | récit : l'origine d'un tracé |
 
 ## Roulement (roulement.json)
-`ordre` = 10 soirs : les 8 formats, plus « supprimait » (Et si on supprimait … ?, kit/neuronesat) et « devine » (Devine le pays, kit/devine-pays). `dernier` = dernier format publié à 17 h, avec sa date. Format du soir = celui qui suit `dernier.format` dans `ordre` (retour au début après le dernier). Après chaque publication du soir, quel que soit le format, mettre `dernier` à jour.
+Demande de Tomas du 25/12/2026 : les DEUX créneaux (8 h et 17 h) suivent ce roulement, et « Et si on supprimait … ? » est arrêté. `ordre` = 9 formats : « devine » (Devine le pays, kit/devine-pays) et les 8 formats du tableau. `dernier` = dernier format publié, avec sa date et son créneau (matin ou soir). Format suivant = celui qui suit `dernier.format` dans `ordre` (retour au début après le dernier). Après chaque publication, mettre `dernier` à jour. Le roulement avance de 2 formats par jour : un format revient tous les 4 à 5 jours, une fois le matin, une fois le soir.
 
 ## Fabriquer (dans /home/claude/geo, après `bash kit/formats-geo/setup.sh`)
 1. Numéro N = plus grand num de ce format ayant publie = true dans historique.json, + 1 (1 si aucun). Si l'épisode N n'existe pas dans episodes.py, l'écrire (voir plus bas).
