@@ -4,7 +4,7 @@ Demande de Tomas du 24/12/2026 : 8 nouveaux formats courts dans le roulement. Vi
 | code | format | contenu |
 |---|---|---|
 | zoom | Zoom arrière | 3 pays, 11 s de recul, points de 10 à 1 |
-| ville | Devine la ville | 6 villes, une épingle sur la carte et un indice, 5 s |
+| ville | Devine la ville | 6 villes illuminées vues de l'espace la nuit et un indice, 5 s, puis recul jusqu'à la carte |
 | vraifaux | Vrai ou faux | 5 affirmations, 5,5 s |
 | grand | Lequel est le plus grand ? | 4 duels, puis superposition à la même échelle (projection équivalente) |
 | intrus | Trouve l'intrus | 4 manches de 4 pays, 6 s |
@@ -33,4 +33,9 @@ Demandes de Tomas du 25/12/2026 : les DEUX créneaux (8 h et 17 h) suivent ce ro
 - Récits : 45 à 60 s, 2 lignes courtes par scène, une idée par scène. cam = [lon, lat, zoom en px par degré] ; zoom minimum 11.
 - Idées. trajet : du Cap Nord à la Sicile, de Londres à Istanbul en train, le tour de la mer Noire, d'Oslo à Lisbonne. frontiere : le Lesotho entouré par l'Afrique du Sud, le Chili si long, la queue de la Croatie, le corridor de Wakhan, Brunei coupé en deux.
 
-« ville » montre la position sur la carte, pas le plan des rues : l'image Blue Marble (500 m à 2 km par pixel) ne descend pas à l'échelle d'une ville.
+## ville : la photo de nuit (demande de Tomas du 25/12/2026)
+La ville apparaît illuminée, vue de près, sur une vraie photo de nuit prise depuis la Station spatiale. À la réponse, la caméra recule d'un trait jusqu'à la carte du pays. Jamais de simple épingle sur la carte pendant la question.
+- 12 photos dans nuit/ (épisodes 1 et 2). nuit/villes.json : iss = numéro de la photo NASA, c = point visé dans la photo, s = échelle, p = repères [x, y, longitude, latitude] (3 au minimum, bien écartés et non alignés) qui posent la photo à sa place sur la carte.
+- Nouvelle ville : chercher avec WebSearch « <ville> at night astronaut photograph 400 mm » pour trouver un numéro ISSnnn-E-nnnnn sur un site de la NASA. Le shell ne peut pas télécharger eol.jsc.nasa.gov : ouvrir https://eol.jsc.nasa.gov/DatabaseImages/ESC/large/ISSnnn/ISSnnn-E-nnnnn.JPG avec mcp__remote-browser__ (fenêtre 1488×992), prendre 4 captures browser_take_screenshot (region = un quart de la fenêtre, scale 4), puis assembler les 4 images rangées dans /tmp/claude-tool-results. Tourner la photo pour avoir à peu près le nord en haut. Vérifier l'identité de la ville sur la page de la NASA et l'orientation avec un fleuve, une côte ou un aéroport.
+- Si le navigateur n'est pas disponible, refaire un épisode avec 6 des 12 photos en changeant le cadrage (c, s) et les villes associées, et le signaler à Tomas.
+- La mention « Photos de nuit : NASA, Station spatiale » est dans la vidéo, à la fin ; rien dans la légende.

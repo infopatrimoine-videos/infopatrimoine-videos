@@ -10,7 +10,7 @@ EP = next(e for e in DATA[F] if e['num'] == N); RECIT = F in ('trajet', 'frontie
 A = '/home/claude/assets/'; ROUGE, JAUNE, VERT, ORANGE = (1, .25, .28), (1, .82, .20), (.45, .92, .35), (1, .52, .15)
 #            question, réponse, titre 1, titre 2, sous-titre, fin
 CF = {'zoom': (11, 3.2, 'ZOOM', '*ARRIÈRE*', 'TROUVE LE PAYS LE PLUS TÔT POSSIBLE', 'QUEL EST *TON SCORE* ?'),
- 'ville': (5, 2.6, 'DEVINE', '*LA VILLE*', '6 VILLES  ·  5 SECONDES CHACUNE', 'COMBIEN *DE VILLES* ?'),
+ 'ville': (5, 3.6, 'DEVINE', '*LA VILLE*', '6 VILLES VUES DE L’ESPACE, LA NUIT', 'COMBIEN *DE VILLES* ?'),
  'vraifaux': (5.5, 4, 'VRAI OU', '*FAUX ?*', 'SPÉCIAL GÉOGRAPHIE', 'COMBIEN DE *BONNES RÉPONSES* ?'),
  'grand': (5, 5.5, 'LEQUEL EST', '*LE PLUS GRAND ?*', 'LES CARTES TE TROMPENT', 'COMBIEN DE *BONNES RÉPONSES* ?'),
  'intrus': (6, 3.8, 'TROUVE', "*L'INTRUS*", '4 PAYS, UN SEUL INTRUS', "COMBIEN *D'INTRUS* ?"),
@@ -175,10 +175,42 @@ def m_zoom(cr, i, x):
         coul(cr, 735, 1500, f'{pts} PT' + ('S' if pts > 1 else ''), 100, VERT if pts > 6 else JAUNE if pts > 3 else ROUGE)
     else: y = x - Q; o = ease(y / .35); im = cv2.addWeighted(im, 1 - o, eclaire(im, [c], C, .5), o, 0); contour(cr, [c], C, GREEN, 5, .15 * o); ombre(cr, 1310); reponse(cr, c, nom(c), e.get('s'), y)
     return im
+# ville : photo de nuit prise depuis la Station spatiale (NASA), posée à sa vraie place sur la carte (nuit/villes.json)
+NUIT = {}
+def nuit(e):
+    f = e['f']
+    if f not in NUIT:
+        NUIT.clear(); d = json.load(open('nuit/villes.json'))[f]; im = cv2.imread(f'nuit/{f}.jpg'); h, w = im.shape[:2]; P = np.array(d['p'], float); k = max(.35, math.cos(math.radians(e['pos'][1])))
+        U = np.c_[(P[:, 2] - e['pos'][0]) * k, e['pos'][1] - P[:, 3], np.ones(len(P))]; G = np.linalg.lstsq(U, P[:, :2], rcond=None)[0].T  # carte (est, sud en degrés) -> photo
+        m = np.zeros((h, w), np.uint8); cv2.rectangle(m, (70, 70), (w - 71, h - 71), 255, -1); m = cv2.blur(cv2.blur(m, (71, 71)), (71, 71)); m3 = cv2.cvtColor(m, cv2.COLOR_GRAY2BGR); pm = cv2.multiply(im, m3, scale=1 / 255)
+        py = [(pm, m3)]
+        while py[-1][0].shape[1] > 60: py.append(tuple(cv2.resize(q, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA) for q in py[-1]))
+        A0 = d['s'] * G[:, :2]; a, S, b = np.linalg.svd(A0); R = a @ b; P0 = b.T @ np.diag(np.log(S)) @ b
+        NUIT[f] = dict(G=G, py=py, s=d['s'], c=np.array(d['c'], float), th=math.atan2(R[1, 0], R[0, 0]), P=P0, k=k)
+    return NUIT[f]
 def m_ville(cr, i, x):
-    e = IT[i]; u = ease((x - Q) / 1.6) if x > Q else 0; z = math.exp(lerp(math.log(e.get('z', 34)), math.log(max(15, 1125 / (90 + min(0, e['pos'][1])))), u)) * (1 + .4 * (1 - ease(x / .3)) + .05 * min(x, Q) / Q); C = Cam(*e['pos'], z); im = cv2.convertScaleAbs(vue(C), alpha=.92)
-    if x < Q: punaise(cr, 540, 800, x); tag(cr, 540, 1215, e['i'], ramp(x, .5), size=40); titre(cr, 1330, 'QUELLE EST *CETTE VILLE* ?', 66, x, 0); chrono(cr, 540, 1490, 104, x)
-    else: contour(cr, [e['c']], C, GREEN, 4, .18); punaise(cr, 540, 800, x, (.2, .75, .25)); ombre(cr, 1310); reponse(cr, e['c'], e['n'], nom(e['c']), x - Q)
+    e = IT[i]; N = nuit(e); G = N['G']; lon, lat = e['pos']; z1 = max(e.get('z', 15), 1125 / (90 + min(0, lat))); t = min(1, max(0, x - Q) / 2.3); u = t * t * (3 - 2 * t); u = .35 * t + .65 * u
+    # u : 0 = photo en gros plan, 1 = carte nord en haut. Rotation, échelle et déformation varient ensemble
+    w, B = np.linalg.eigh((1 - u) * N['P'] + u * math.log(z1) * np.eye(2)); th = N['th'] * (1 - u) ** 1.5; R = np.array([[math.cos(th), -math.sin(th)], [math.sin(th), math.cos(th)]]); A = R @ B @ np.diag(np.exp(w)) @ B.T
+    zz = (1 + .07 * min(x, Q) / Q) * (1 + .5 * (1 - ease(x / .3))); A = A * lerp(zz, 1, u)
+    foc = np.linalg.solve(G[:, :2], N['c'] - G[:, 2]); f = foc * (1 - ease(t / .35)); o = np.array([540., 760 + 40 * u]) - A @ f  # le point visé glisse vers le centre-ville
+    # carte
+    sc = math.sqrt(abs(np.linalg.det(A))); st = next((q for q in (8, 4, 2) if 60 / q >= sc * .95), 1); p = 60 / st; S = PY[st]; h, wd = S.shape[:2]; I = np.linalg.inv(A)
+    co = (I @ (np.array([[0, W, W, 0], [0, 0, H, H]], float) - o[:, None])); LO, LA = lon + co[0] / N['k'], lat - co[1]
+    c0, c1 = math.floor((LO.min() + 180) * p) - 2, math.ceil((LO.max() + 180) * p) + 3; r0, r1 = max(0, math.floor((90 - LA.max()) * p) - 2), min(h, math.ceil((90 - LA.min()) * p) + 3)
+    m = c0 % wd; sub = S[r0:r1, m:m + c1 - c0] if m + c1 - c0 <= wd else S[r0:r1][:, np.arange(c0, c1) % wd]
+    M = A @ np.array([[N['k'] / p, 0], [0, 1 / p]]); q0 = np.array([((c0 + .5) / p - 180 - lon) * N['k'], lat - (90 - (r0 + .5) / p)]); im = cv2.warpAffine(np.ascontiguousarray(sub), np.float32(np.c_[M, A @ q0 + o]), (W, H), flags=cv2.INTER_LINEAR if sc < 80 else cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+    jour = ease((u - .42) / .5) if u > .42 else 0; n = cv2.convertScaleAbs(cv2.cvtColor(cv2.cvtColor(im, cv2.COLOR_BGR2GRAY), cv2.COLOR_GRAY2BGR), alpha=.22); n = cv2.add(n, np.full_like(n, (16, 7, 2))); im = cv2.addWeighted(im, .95 * jour, n, 1 - jour, 0)
+    # photo
+    D = A @ np.linalg.inv(G[:, :2]); b = o - D @ G[:, 2]; e2 = math.sqrt(abs(np.linalg.det(D))); l = min(len(N['py']) - 1, max(0, int(math.floor(-math.log2(max(e2, 1e-4)))))); al = 1 - ease((u - .72) / .2) if u > .72 else 1
+    if al > 0:
+        ph, ma = N['py'][l]; F2 = np.float32(np.c_[D * 2 ** l, b]); ph, ma = [cv2.warpAffine(q, F2, (W, H), flags=cv2.INTER_LINEAR) for q in (ph, ma)]
+        ph, ma = cv2.convertScaleAbs(ph, alpha=al), cv2.convertScaleAbs(ma, alpha=max(0, 1 - 5 * u))  # le fond noir de la photo s'efface dès le début du recul : seules les lumières restent
+        im = cv2.add(cv2.multiply(im, 255 - ma, scale=1 / 255), ph)
+    if x < Q: ombre(cr, 1330, .8); tag(cr, 540, 1215, e['i'], ramp(x, .5), size=40); titre(cr, 1330, 'QUELLE EST *CETTE VILLE* ?', 66, x, 0); chrono(cr, 540, 1490, 104, x)
+    else:
+        if u > .8: C = Cam(lon, lat, z1, cy=800); a = ease((u - .8) / .2) if u < 1 else 1; contour(cr, [e['c']], C, GREEN, 4 * a, .18 * a) if u >= .999 else None; punaise(cr, 540, 760 + 40 * u, x, (.2, .75, .25))
+        ombre(cr, 1310); reponse(cr, e['c'], e['n'], nom(e['c']), x - Q)
     return im
 def m_vraifaux(cr, i, x):
     e = IT[i]; lo, la, z = e['cam']; C = Cam(lo, la, z * (1 + .06 * x / RD) * (1 + .4 * (1 - ease(x / .3))), cy=690); im = vue(C); cd = e.get('codes', [])
@@ -341,6 +373,7 @@ def frame(t):
         if RECIT: titre(cr, 640, 'ET TOI ?', 130, x, 0); [titre(cr, 810 + 95 * j, l, 74, x, .4, 1, 960) for j, l in enumerate(EP['fin'])]
         else: titre(cr, 640, 'ET TOI ?', 130, x, 0); titre(cr, 810, CF[5], 84, x, .4)
         titre(cr, 1090, 'DIS-LE *EN COMMENTAIRE*', 72, x, 1.1)
+        if F == 'ville': tag(cr, 540, 1600, 'Photos de nuit : NASA, Station spatiale', ramp(x, 1.4), size=32)
     elif RECIT: im = m_recit(cr, t)
     elif t < T0:
         im = monde(t); titre(cr, 640, CF[2], 140, t, -1); titre(cr, 810, CF[3], 150, t, -1)
@@ -368,7 +401,7 @@ def bruitages(f):
     with wave.open(f, 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((np.clip(o[:int(sr * T)], -1, 1) * 32767).astype(np.int16).tobytes())
 def temps():
     if RECIT: return [DEB[j] + IT[j]['d'] * q for j in range(n) for q in ((.45, .9) if F == 'trajet' and j else (.9,))] + [TF + 2.5]
-    d = {'zoom': (.5, Q * .6, Q + 2.5), 'grand': (3, Q + 1, Q + 4.5)}.get(F, (Q * .6, Q + R - .5)); return [1.8] + [T0 + i * RD + q for i in range(n) for q in d] + [TF + 2.5]
+    d = {'zoom': (.5, Q * .6, Q + 2.5), 'grand': (3, Q + 1, Q + 4.5)}.get(F, (Q * .6, Q + .75, Q + 1.4, Q + R - .3) if F == 'ville' else (Q * .6, Q + R - .5)); return [1.8] + [T0 + i * RD + q for i in range(n) for q in d] + [TF + 2.5]
 if __name__ == '__main__':
     c = sys.argv[3]
     if c == 'infos': print(json.dumps(dict(format=F, num=N, duree=round(T, 2), images=round(T * FPS), titre=EP.get('titre') or DATA['titres'][F], legende=EP.get('legende') or DATA['legendes'][F], items=IT), ensure_ascii=False))
