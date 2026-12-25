@@ -74,6 +74,43 @@ D['frontiere'] = [dict(num=1, titre='Pourquoi la Namibie a-t-elle un bras ?', le
    S(6.5, [-15.3, 13.7, 120], ['LONDRES TIENT LE FLEUVE,', '*PARIS LES TERRES AUTOUR*'], codes=['GMB'], fleuve='Gambia', h='AU XIXe SIÈCLE'),
    S(6, [-15.3, 13.5, 150], ['LA FRANCE ET LE ROYAUME-UNI', '*TRACENT LA FRONTIÈRE*'], codes=['GMB'], h='EN 1889'),
    S(5.5, [-14.8, 14.3, 80], ["C'EST LE PLUS PETIT PAYS", "*DE L'AFRIQUE CONTINENTALE*"], codes=['GMB'], h='LE RÉSULTAT')])]
+# voix off (Yann) : intro, puis par item [affirmation, réponse] (vraifaux) ou une phrase par scène (frontiere), puis la fin. Nombres en toutes lettres.
+VOIX = {
+ ('vraifaux', 1): ["Vrai ou faux ? Spécial géographie !", [
+   ["Istanbul est la capitale de la Turquie.", "Faux ! La capitale, c'est Ankara."],
+   ["Le Soudan a plus de pyramides que l'Égypte.", "Vrai ! Plus de deux cents au Soudan, contre un peu plus de cent en Égypte."],
+   ["Le Sahara est le plus grand désert du monde.", "Faux ! C'est l'Antarctique : il n'y pleut presque jamais."],
+   ["L'Australie est plus large que la Lune.", "Vrai ! Environ quatre mille kilomètres, contre moins de trois mille cinq cents pour la Lune."],
+   ["La plus longue frontière de la France est avec le Brésil.", "Vrai ! Sept cent trente kilomètres, en Guyane."]],
+   "Et toi, combien de bonnes réponses ? Dis-le en commentaire !"],
+ ('vraifaux', 2): ["Vrai ou faux ? Spécial géographie !", [
+   ["La capitale de l'Australie, c'est Sydney.", "Faux ! C'est Canberra."],
+   ["Le Nil traverse l'équateur.", "Vrai ! Le Nil Blanc sort du lac Victoria, à cheval sur l'équateur."],
+   ["Le Groenland est aussi grand que l'Afrique.", "Faux ! L'Afrique est environ quatorze fois plus grande."],
+   ["Rome est plus au nord que New York.", "Vrai ! D'un peu plus d'un degré."],
+   ["La Turquie est sur deux continents.", "Vrai ! Une petite partie est en Europe, à l'ouest du Bosphore."]],
+   "Et toi, combien de bonnes réponses ? Dis-le en commentaire !"],
+ ('frontiere', 1): [None, [
+   "Pourquoi la Namibie a-t-elle un bras ?",
+   "Regarde cette bande de terre : quatre cent cinquante kilomètres de long, et à peine trente-deux au plus étroit.",
+   "En mille huit cent quatre-vingt-dix, ce territoire est une colonie allemande.",
+   "Et Berlin a une idée : atteindre ce fleuve, le Zambèze.",
+   "L'objectif ? Descendre le fleuve jusqu'à l'océan Indien.",
+   "Le Royaume-Uni accepte, et cède la bande par un traité, signé le premier juillet.",
+   "Sauf que… un peu plus loin, il y a les chutes Victoria. Plus de cent mètres de haut !",
+   "Impossible de passer en bateau. Le rêve s'arrête là. Mais le bras, lui, est resté."],
+   "Et toi, tu connais une frontière plus bizarre ? Dis-le en commentaire !"],
+ ('frontiere', 2): [None, [
+   "Pourquoi la Gambie est-elle si fine ?",
+   "Elle n'a qu'un seul pays voisin : le Sénégal, qui l'entoure presque entièrement.",
+   "Et sur presque tout le pays, elle fait moins de cinquante kilomètres de large.",
+   "L'explication ? Elle suit un fleuve : le fleuve Gambie.",
+   "Au dix-neuvième siècle, Londres tient le fleuve, et Paris les terres autour.",
+   "En mille huit cent quatre-vingt-neuf, les deux pays se mettent d'accord sur la frontière.",
+   "Résultat : c'est le plus petit pays de l'Afrique continentale."],
+   "Et toi, tu connais une frontière plus bizarre ? Dis-le en commentaire !"]}
+for (f, k), (a, b, c) in VOIX.items():
+    ep = next(x for x in D[f] if x['num'] == k); assert len(b) == len(ep['items']); ep['voix'] = dict(intro=a, items=b, fin=c)
 from itineraire import itineraire
 for e in D['trajet']:
     r = itineraire(e['points'], e.get('coupes', ())); e['trace'], e['ix'] = r['trace'], r['ix']; s = f"{r['km'] // 1000 * 1000:,}".replace(',', ' ')

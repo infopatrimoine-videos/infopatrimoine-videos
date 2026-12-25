@@ -17,11 +17,30 @@ CF = {'zoom': (11, 3.2, 'ZOOM', '*ARRIÈRE*', 'TROUVE LE PAYS LE PLUS TÔT POSSI
  'manquant': (5, 2.8, 'QUEL PAYS', '*A DISPARU ?*', '6 PAYS  ·  5 SECONDES CHACUN', 'COMBIEN DE *PAYS* ?'),
  'trajet': (0, 0), 'frontiere': (0, 0)}[F]
 Q, R = CF[:2]; RD = Q + R
+# voix off : si voix/FORMAT-NN.json existe (voixgeo.py caler), les durées suivent la voix ; POSE = [morceau, instant dans la vidéo]
+VX = json.load(open(f'voix/{F}-{N:02d}.json')) if os.path.exists(f'voix/{F}-{N:02d}.json') else None; POSE = []
+def dv(c): return VX[c][1] - VX[c][0]
+QS, RS = [Q] * n, [R] * n; FINALE = 4.5
+if VX:
+    FINALE = max(3.6, dv('fin') + .9)
+    if RECIT:
+        for q, s_ in enumerate(IT): s_['d'] = round(max(3.2, .3 + dv(str(q)) + (.45 if q else .25)), 2)
 if RECIT:
     DEB = [0]
     for s in IT: DEB.append(DEB[-1] + s['d'])
-    TF = DEB[-1]; T0 = 0; T = TF + 4.5
-else: T0 = 2.4; TF = T0 + n * RD; T = TF + 4.5
+    TF = DEB[-1]; T0 = 0
+    if VX: POSE = [[str(q), DEB[q] + (.3 if q else .1)] for q in range(n)]
+else:
+    T0 = 2.4
+    if VX:  # affirmation lue, puis PAUSE secondes pour réfléchir, puis réponse
+        T0 = max(2.4, dv('intro') + .35); lu = sum(.15 + dv(f'{q}q') + .1 + dv(f'{q}r') + .75 for q in range(n)); PAUSE = min(3.5, (59.4 - T0 - FINALE - lu) / n); assert PAUSE > 2, ('texte trop long', PAUSE)
+        QS = [.15 + dv(f'{q}q') + PAUSE for q in range(n)]; RS = [.1 + dv(f'{q}r') + .75 for q in range(n)]
+    DEB = [T0]
+    for q in range(n): DEB.append(DEB[-1] + QS[q] + RS[q])
+    TF = DEB[-1]
+    if VX: POSE = [['intro', .1]] + [p for q in range(n) for p in ([f'{q}q', DEB[q] + .15], [f'{q}r', DEB[q] + QS[q] + .1])]
+if VX: POSE.append(['fin', TF + .25])
+T = TF + FINALE
 # ---------- image satellite : pyramide déjà étalonnée, faite une seule fois ----------
 def grade(im):
     b, g, r = [c.astype(np.int16) for c in cv2.split(im)]
@@ -380,7 +399,8 @@ def frame(t):
         if t > .4: tag(cr, 540, 980, CF[4], ramp(t, .4), size=40)
         titre(cr, 1150, 'LE DERNIER EST *TRÈS DUR*', 60, t, 1.1)
     else:
-        i = min(n - 1, int((t - T0) / RD)); x = t - T0 - i * RD; coupe = x; im = globals()['m_' + F](cr, i, x); tag(cr, 540, 170, (CF[2] + ' ' + CF[3]).replace('*', '') + f'  ·  {i + 1}/{n}', 1, size=34); pastilles(cr, i)
+        global Q, R, RD
+        i = max(q for q in range(n) if DEB[q] <= t + 1e-6); x = t - DEB[i]; Q, R = QS[i], RS[i]; RD = Q + R; coupe = x; im = globals()['m_' + F](cr, i, x); tag(cr, 540, 170, (CF[2] + ' ' + CF[3]).replace('*', '') + f'  ·  {i + 1}/{n}', 1, size=34); pastilles(cr, i)
     im = cv2.multiply(im, VIG, scale=1 / 255)
     if coupe < .12: im = cv2.addWeighted(im, 1, np.full_like(im, 255), .35 * (1 - coupe / .12), 0)
     ov = np.ndarray((H, W, 4), np.uint8, sf.get_data()); a = cv2.cvtColor(255 - ov[..., 3], cv2.COLOR_GRAY2BGR); return cv2.add(cv2.multiply(im, a, scale=1 / 255), ov[..., :3])
@@ -394,14 +414,14 @@ def bruitages(f):
         for j in range(1, n): souffle(DEB[j] + .3, j, .3); put(DEB[j] + .5, son(660, .3, .2, 14) + son(990, .3, .1, 14))
     else:
         for i in range(n):
-            b = T0 + i * RD; souffle(b, i); k = math.floor(Q)
+            b = DEB[i]; Q = QS[i]; souffle(b, i); k = math.floor(PAUSE if VX else Q)
             for s in range(k): q = b + Q - k + s; h = k - s <= 2; put(q, son(2000 if h else 1500, .09, .42, 55) + son(1000 if h else 750, .09, .3, 45))
             for m, fr in enumerate((784, 1047, 1319)): put(b + Q + .07 * m, son(fr, .9, .26, 5) + son(fr * 2, .9, .07, 8))
     for m, fr in enumerate((523, 659, 784, 1047)): put(TF + .09 * m, son(fr, 1.2, .24, 4))
     with wave.open(f, 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((np.clip(o[:int(sr * T)], -1, 1) * 32767).astype(np.int16).tobytes())
 def temps():
     if RECIT: return [DEB[j] + IT[j]['d'] * q for j in range(n) for q in ((.45, .9) if F == 'trajet' and j else (.9,))] + [TF + 2.5]
-    d = {'zoom': (.5, Q * .6, Q + 2.5), 'grand': (3, Q + 1, Q + 4.5)}.get(F, (Q * .6, Q + .75, Q + 1.4, Q + R - .3) if F == 'ville' else (Q * .6, Q + R - .5)); return [1.8] + [T0 + i * RD + q for i in range(n) for q in d] + [TF + 2.5]
+    d = {'zoom': (.5, Q * .6, Q + 2.5), 'grand': (3, Q + 1, Q + 4.5)}.get(F, (Q * .6, Q + .75, Q + 1.4, Q + R - .3) if F == 'ville' else (Q * .6, Q + R - .5)); return [1.8] + [DEB[i] + q for i in range(n) for q in ((QS[i] * .6, QS[i] + RS[i] - .5) if VX else d)] + [TF + 2.5]
 if __name__ == '__main__':
     c = sys.argv[3]
     if c == 'infos': print(json.dumps(dict(format=F, num=N, duree=round(T, 2), images=round(T * FPS), titre=EP.get('titre') or DATA['titres'][F], legende=EP.get('legende') or DATA['legendes'][F], items=IT), ensure_ascii=False))
@@ -415,6 +435,13 @@ if __name__ == '__main__':
         for k in range(a, b): p.stdin.write(cv2.cvtColor(frame(k / FPS), cv2.COLOR_BGR2RGB).tobytes())
         p.stdin.close(); sys.exit(p.wait())
     elif c == 'son':
-        w = f'bruit_{F}_{N}.wav'; bruitages(w); v, o, S = sys.argv[4], sys.argv[5], float(sys.argv[6]) if len(sys.argv) > 6 else 0; mus = os.path.exists('musique.wav')
-        fc = '[1:a]volume=0.9,apad[b];' + (f'[2:a]atrim={S}:{S + T},asetpts=PTS-STARTPTS,aresample=44100,afade=t=in:d=0.2,afade=t=out:st={T - 1.5}:d=1.5,volume={.8 if RECIT else .5}[m];[b][m]amix=inputs=2:normalize=0,' if mus else '[b]') + 'alimiter=limit=0.95[a]'
-        subprocess.check_call(['ffmpeg', '-v', 'error', '-y', '-i', v, '-i', w] + (['-i', 'musique.wav'] if mus else []) + ['-filter_complex', fc, '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-t', str(T), '-movflags', '+faststart', o])
+        w = f'bruit_{F}_{N}.wav'; bruitages(w); v, o, S = sys.argv[4], sys.argv[5], float(sys.argv[6]) if len(sys.argv) > 6 else 0; mus = os.path.exists('musique.wav'); cmd = ['ffmpeg', '-v', 'error', '-y', '-i', v, '-i', w]; fc = f'[1:a]volume={.55 if VX else .9},aformat=channel_layouts=stereo,aresample=44100,apad[b];'; mixe = ['[b]']
+        if mus: cmd += ['-i', 'musique.wav']; fc += f'[2:a]atrim={S}:{S + T},asetpts=PTS-STARTPTS,aresample=44100,afade=t=in:d=0.2,afade=t=out:st={T - 1.5}:d=1.5,volume={.45 if VX else .8 if RECIT else .5}[m0];'
+        if VX:  # chaque morceau de la voix à sa place ; la musique baisse quand Yann parle
+            k = 3 if mus else 2; cmd += ['-i', f'voix/{F}-{N:02d}.mp3']; m = len(POSE); fc += f'[{k}:a]loudnorm=I=-15:TP=-2:LRA=7,aresample=44100,aformat=channel_layouts=stereo,asplit={m}' + ''.join(f'[p{q}]' for q in range(m)) + ';'
+            for q, (p, t0) in enumerate(POSE): a, b = VX[p]; fc += f'[p{q}]atrim={a}:{b},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st={b - a - .05}:d=0.05,adelay={int(t0 * 1000)}:all=1[w{q}];'
+            fc += ''.join(f'[w{q}]' for q in range(m)) + f'amix=inputs={m}:normalize=0:duration=longest,apad,asplit=2[v1][v2];'; mixe.append('[v2]'); fc += '[m0][v1]sidechaincompress=threshold=0.03:ratio=5:attack=30:release=450[m];' if mus else '[v1]anullsink;'
+        elif mus: fc += '[m0]anull[m];'
+        if mus: mixe.append('[m]')
+        fc += ''.join(mixe) + f'amix=inputs={len(mixe)}:normalize=0:duration=longest,atrim=0:{T},alimiter=limit=0.95:level=0[a]'
+        subprocess.check_call(cmd + ['-filter_complex', fc, '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-t', str(T), '-movflags', '+faststart', o])
