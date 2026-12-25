@@ -321,6 +321,30 @@
     "youtube": "6b2cb9b5f4651c6202db8d1e"
    },
    "programme": "2026-12-24T08:00:00+01:00"
+  },
+  {
+   "date": "2026-12-25",
+   "creneau": "matin",
+   "sujet": "Corse",
+   "variante": "île supprimée (mer, rivage par inpainting) + fantôme de la Corse collée à la Provence qui pivote (schéma simplifié) ; sans photos (Unsplash indisponible)",
+   "themes": [
+    "sittelle corse, seul oiseau endémique de France métropolitaine (pin laricio)",
+    "Monte Cinto 2 706 m",
+    "≈ 1 000 km de côtes",
+    "rotation d'au moins 50° du bloc corso-sarde depuis la Provence"
+   ],
+   "sources": [
+    "https://www.insee.fr/fr/statistiques/8680653",
+    "https://cnes.fr/la-corse-une-grande-ile-mediterraneenne-aux-fortes-specificites-entre-mer-montagne-maquis",
+    "https://www.consultations-publiques.developpement-durable.gouv.fr/IMG/pdf/PNA_sittelle_version_mise_en_ligne.pdf",
+    "https://meetingorganizer.copernicus.org/EGU25/EGU25-2374.html"
+   ],
+   "photos_unsplash": [],
+   "musique": "Soundza « Light Travel Montage 2 » (nxogvisxmczu7a3fkzwr7dtg, généré par IA), départ à 12 s + clic cmw9slebp5klcmmztf0giiwag",
+   "voix": "ElevenLabs Yann (dx2ORrUlXO5zZntMhZms), eleven_v4, 762 caractères, 381 crédits",
+   "fichier": "neuronesat/2026-12-25_matin_corse.mp4",
+   "publie": false,
+   "ids_buffer": {}
   }
  ],
  "idees_non_faites": [
@@ -346,7 +370,6 @@
   "Égypte",
   "Lac Baïkal",
   "Kamtchatka",
-  "Corse",
   "Bretagne"
  ]
 }
