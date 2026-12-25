@@ -3,7 +3,7 @@ Demande de Tomas du 24/12/2026 : 8 nouveaux formats courts dans le roulement. Vi
 
 | code | format | contenu |
 |---|---|---|
-| zoom | Zoom arrière | 3 pays, 11 s de recul, points de 10 à 1 |
+| zoom | Zoom arrière | 3 pays, 11 s de recul, points de 10 à 1 ; départ serré, pays délimité dès la question |
 | ville | Devine la ville | 6 villes illuminées vues de l'espace la nuit et un indice, 5 s, puis recul jusqu'à la carte |
 | vraifaux | Vrai ou faux | 5 affirmations lues par la voix, 3 à 3,5 s de réflexion, puis la réponse lue |
 | grand | Lequel est le plus grand ? | 4 duels, puis superposition à la même échelle (projection équivalente) |
@@ -42,6 +42,9 @@ Voix ElevenLabs « Yann - French Narrator & Training », voice_id `dx2ORrUlXO5zZ
 - trajet (demande de Tomas du 24/12/2026) : le tracé suit TOUJOURS les vraies routes, jamais des lignes droites. On donne les villes de passage dans `points` ; `itineraire.py` calcule la route sur le réseau Natural Earth 10m et les kilomètres (`{km}` dans un texte = total arrondi au millier inférieur, à écrire « environ »). Regarder les distances affichées : une étape très au-dessus du vol d'oiseau, ou un raccord de plus de 5 km, cache un trou dans les données (ajouter une ville de passage). Un vrai trou sans route (Darién, bac) se met dans `coupes` : il est tracé en rouge pointillé et ne compte pas dans les km. `suivi=zoom` fait suivre la route par la caméra (34 à 85) ; `cam` donne une vue fixe. Sur la planche, vérifier que le point blanc reste à l'écran.
 - Récits : 45 à 60 s, 2 lignes courtes par scène, une idée par scène. cam = [lon, lat, zoom en px par degré] ; zoom minimum 11.
 - Idées. trajet : du Cap Nord à la Sicile, de Londres à Istanbul en train, le tour de la mer Noire, d'Oslo à Lisbonne. frontiere : le Lesotho entouré par l'Afrique du Sud, le Chili si long, la queue de la Croatie, le corridor de Wakhan, Brunei coupé en deux.
+
+## zoom : cadrage serré et pays délimité (demande de Tomas du 25/12/2026)
+Le départ est serré (z = 700 px par degré par défaut, environ 1,5° de large) et, pendant toute la question, le pays est éclairé, le reste assombri, et sa frontière est tracée en blanc. Le point de départ `de` doit montrer une frontière ou une côte du pays dès la première image, jamais un intérieur sans repère. Sur la planche, vérifier que la 1re image montre bien un bout de frontière.
 
 ## ville : la photo de nuit (demande de Tomas du 25/12/2026)
 La ville apparaît illuminée, vue de près, sur une vraie photo de nuit prise depuis la Station spatiale. À la réponse, la caméra recule d'un trait jusqu'à la carte du pays. Jamais de simple épingle sur la carte pendant la question.

@@ -186,10 +186,11 @@ def monde(t, a=1.): im = vue(Cam(5 + 1.2 * t, 15, 13, k=.97)); return im if a >=
 def lerp(a, b, u): return a + (b - a) * u
 # ---------- une manche par format : renvoie l'image ----------
 def m_zoom(cr, i, x):
-    e = IT[i]; c = e['c']; b = cadre(c, 800, 760, 120); k = b.k; z0 = e.get('z', 215)
+    e = IT[i]; c = e['c']; b = cadre(c, 800, 760, 120); k = b.k; z0 = e.get('z', 700)  # départ serré sur le pays (demande de Tomas du 25/12/2026)
     u = min(1, x / (Q - .4)); z = math.exp(lerp(math.log(z0), math.log(b.z), u)); w = (1 / z - 1 / z0) / (1 / b.z - 1 / z0) if b.z != z0 else 1
     C = Cam(lerp(e['de'][0], b.lon, w), lerp(e['de'][1], b.lat, w), z, k=k); im = vue(C)
-    if x < Q:
+    if x < Q:  # le pays est délimité dès la question : éclairé, le reste assombri, frontière blanche
+        im = eclaire(im, [c], C, .3); contour(cr, [c], C, (1, 1, 1), 4)
         pts = max(1, 10 - int(x / Q * 10)); titre(cr, 1310, 'QUEL EST *CE PAYS* ?', 70, x, 0); chrono(cr, 340, 1480, 100, x)
         coul(cr, 735, 1500, f'{pts} PT' + ('S' if pts > 1 else ''), 100, VERT if pts > 6 else JAUNE if pts > 3 else ROUGE)
     else: y = x - Q; o = ease(y / .35); im = cv2.addWeighted(im, 1 - o, eclaire(im, [c], C, .5), o, 0); contour(cr, [c], C, GREEN, 5, .15 * o); ombre(cr, 1310); reponse(cr, c, nom(c), e.get('s'), y)

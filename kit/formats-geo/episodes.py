@@ -8,7 +8,7 @@ D['legendes'] = {'zoom': 'Devine le pays avant la fin du zoom ! Et toi, quel est
 Z = lambda c, *de: dict(c=c, de=list(de))
 D['zoom'] = [dict(num=1, items=[Z('ITA', 15.0, 37.75), Z('EGY', 32.6, 25.9), Z('TUR', 42.9, 38.6)]),
  dict(num=2, items=[Z('GBR', -5.0, 50.3), Z('MDG', 46.3, -15.9), Z('CHL', -70.6, -53.2)]),
- dict(num=3, items=[Z('ESP', -5.4, 36.3), Z('NZL', 174.06, -39.3), Z('KAZ', 74.0, 46.4)])]
+ dict(num=3, items=[Z('ESP', -5.4, 36.3), Z('NZL', 174.06, -39.3), Z('KAZ', 59.6, 45.3)])]
 # ville : f = photo de nuit dans nuit/ (voir README) ; z = zoom de la carte finale
 C = lambda n, f, c, lon, lat, i, z=15: dict(n=n, f=f, c=c, pos=[lon, lat], i=i, z=z)
 D['ville'] = [dict(num=1, items=[C('Paris', 'paris', 'FRA', 2.35, 48.86, 'La Ville Lumière', 26), C('New York', 'newyork', 'USA', -73.98, 40.75, 'La Grosse Pomme'), C('Londres', 'londres', 'GBR', -.12, 51.51, 'Au bord de la Tamise', 26), C('Rio de Janeiro', 'rio', 'BRA', -43.2, -22.93, 'Copacabana est tout en bas', 16), C('Istanbul', 'istanbul', 'TUR', 28.98, 41.03, 'À cheval sur deux continents', 24), C('Tokyo', 'tokyo', 'JPN', 139.75, 35.68, 'Autrefois appelée Edo', 24)]),
