@@ -80,6 +80,19 @@
     "youtube": null
    },
    "note": "Sans photo : connecteur Unsplash en panne (503) ; YouTube refusé par Buffer : 1 publication YouTube par jour au maximum"
+  },
+  {
+   "num": 6,
+   "date": "2026-12-26",
+   "fichier": "neuronesat/dernier-pays/duel-06.mp4",
+   "titre": "Afrique du Sud ou Italie : qui disparaît ce soir ?",
+   "perdant": "sf",
+   "photo": null,
+   "musique_depart": 33,
+   "voix": "Yann (ElevenLabs eleven_v4)",
+   "publie": false,
+   "ids_buffer": {},
+   "note": "Préparé le 25/12 : premier duel avec intro courte (1,5 s) et voix off. Sans photo : connecteur Unsplash en panne (503)"
   }
  ]
 }

@@ -7,9 +7,15 @@ src=open('helpers.py').read(); i=src.index('# ---------------- drawing helpers')
 N=int(sys.argv[1]); ALL=TR.etat(); E=ALL[N-1]; NEXT=ALL[N] if N<31 else None
 DEAD=[d['perdant'] for d in ALL[:N-1]]; A,B=E['a'],E['b']; LOSE,WIN=E['perdant'],E['gagnant']; WL='a' if WIN==A else 'b'
 nom=lambda c:TR.PAYS[c][1]
-R0=5.0; RD=5.4                       # manches
-TE=R0+3*RD; TD=TE+1.9; TW=TD+5.6; TN=TW+3.4; T=TN+4.6
-if not NEXT: T=TN+4.6
+# ---------- temps : intro courte (1,5 s), scènes allongées si la voix le demande ----------
+VX=f'voix/duel-{N:02d}'; VO=json.load(open(VX+'.json')) if os.path.exists(VX+'.json') else {}
+vd=lambda k:VO[k][1]-VO[k][0] if k in VO else 0
+R0=1.5; SP=[max(.7,.05+vd('intro')+.1-R0),.7,.7]     # SP = durée du tirage du critère (le 1er tourne pendant la fin de l'intro)
+RS=[]; RR=[]; _t=R0      # RS = début des manches, RR = instant du résultat
+for i in range(3):
+    RS.append(_t); RR.append(_t+max(SP[i]+2.2,SP[i]+vd(f'{i}q')+.15)); _t=RR[-1]+max(1.4,vd(f'{i}r')+.2)
+TE=_t; TD=TE+max(1.7,vd('adieu')-.3); TW=TD+max(5.2,2.6+vd('pop')+.3); TN=TW+max(2.6,vd('bilan')+1); T=round((TN+max(4.2,vd('fin')+.5))*FPS/2)*2/FPS
+VT={'intro':.05,**{f'{i}q':RS[i]+SP[i] for i in range(3)},**{f'{i}r':RR[i] for i in range(3)},'adieu':TE-.1,'pop':TD+2.6,'bilan':TW+.1,'fin':TN+.1}
 def fr(v,d=0):
     s=f'{v:,.{d}f}'.replace(',','\u00a0').replace('.',','); return s
 # ---------- géographie ----------
@@ -151,13 +157,13 @@ def popt(c):
     p=TR.V[c]['pop']; return f'{fr(p/1e6,1 if p<1e8 else 0)} MILLIONS'.replace(',0 ',' ') if p>=2e6 else fr(round(p,-3))
 def split(ka,kb,u): return np.vstack([shot(ka).frame(u),shot(kb).frame(u)])
 def points(t,c):
-    s='a' if c==A else 'b'; return sum(ramp(t,R0+i*RD+3.3,.35) for i,m in enumerate(E['manches']) if m[3]==s)
+    s='a' if c==A else 'b'; return sum(ramp(t,RR[i],.35) for i,m in enumerate(E['manches']) if m[3]==s)
 def frame(t):
     sf=cairo.ImageSurface(cairo.FORMAT_ARGB32,W,H); cr=cairo.Context(sf); cr.set_antialias(cairo.ANTIALIAS_BEST)
     if t<TD:                                   # duel en écran partagé
         u=t/TD; img=split('A','B',u); dim=[0,0]; hi=[0,0]
         for i,m in enumerate(E['manches']):
-            q=life(t,R0+i*RD+3.3,R0+(i+1)*RD,.25); j=0 if m[3]=='a' else 1; hi[j]=max(hi[j],q); dim[1-j]=max(dim[1-j],q)
+            q=life(t,RR[i],(RS+[TE])[i+1],.25); j=0 if m[3]=='a' else 1; hi[j]=max(hi[j],q); dim[1-j]=max(dim[1-j],q)
         img[:SY]=cv2.convertScaleAbs(img[:SY],alpha=1-.5*dim[0]); img[SY:]=cv2.convertScaleAbs(img[SY:],alpha=1-.5*dim[1])
         img=cv2.multiply(img,VIG,scale=1/255)
         for j,(k,oy,h) in enumerate((('A',0,SY),('B',SY,PH2))):
@@ -166,27 +172,25 @@ def frame(t):
         separateur(cr); entete(cr)
         p=t>=R0-.2
         nomtag(cr,A,250,1,points(t,A) if p else None); nomtag(cr,B,SY+(150 if not p else 125),1,points(t,B) if p else None)
-        if t<2.9:
-            vs(cr,1,1+.12*math.exp(-t*5)*math.cos(t*18))
-            titre(cr,1500,'L\'UN DES DEUX',72,t,0); titre(cr,1586,'*DISPARAÎT* CE SOIR',72,t,0)
-        elif t<R0-.2:
-            vs(cr,1); titre(cr,1500,'*3 CRITÈRES* TIRÉS AU SORT',62,t,2.9); titre(cr,1586,'*2 POINTS* POUR SURVIVRE',62,t,3.7)
+        if t<R0-.2: vs(cr,1,1+.12*math.exp(-t*5)*math.cos(t*18))
+        if t<R0+SP[0]: titre(cr,1500,'L\'UN DES DEUX',72,t,-1); titre(cr,1586,'*DISPARAÎT* CE SOIR',72,t,-1)
+        elif t<RR[0]: titre(cr,1586,'*2 POINTS* POUR SURVIVRE',62,t,R0+SP[0])
         for i,m in enumerate(E['manches']):
-            t0=R0+i*RD
-            if t0-.2<=t<t0+RD-.2:
+            t0=RS[i]; rr=RR[i]-t0; sp=SP[i]
+            if t0-.2<=t<(RS+[TE])[i+1]-.2:
                 x=t-t0; key_=m[0]; L=TR.CRIT
-                if x<1.0:
+                if x<sp:
                     q=int((max(x,0)**.75)*13); lab=L[random.Random(N*100+i*20+q).choice(list(L))][0]; al=.75
                 else: lab=L[key_][0]; al=1
                 font(cr,40); sz=min(40,40*860/cr.text_extents(lab)[4])
-                tag(cr,540,SY,lab,al if x>=1 else .7,size=sz)
+                tag(cr,540,SY,lab,al if x>=sp else .7,size=sz)
                 tag(cr,540,SY-66,f'CRITÈRE {i+1}' if i<2 else 'CRITÈRE DÉCISIF' if abs(sum(1 if q[3]=='a' else -1 for q in E['manches'][:2]))==0 else 'CRITÈRE 3',1,size=22)
-                if x>1.2:
-                    g=1-(1-min(1,(x-1.2)/1.9))**3
+                if x>sp+.15:
+                    g=1-(1-min(1,(x-sp-.15)/(rr-sp-.35)))**3
                     for j,(v,y) in enumerate(((m[1],CA+70),(m[2],SY+CB+70))):
-                        d=L[key_][2]; w_=(m[3]=='a')==(j==0); on=w_ and x>3.3
-                        s=1+.22*math.sin(min(1,max(0,(x-3.3)/.35))*math.pi)*(1 if w_ else 0)
-                        a=1 if (w_ or x<3.3) else .75
+                        d=L[key_][2]; w_=(m[3]=='a')==(j==0); on=w_ and x>rr
+                        s=1+.22*math.sin(min(1,max(0,(x-rr)/.35))*math.pi)*(1 if w_ else 0)
+                        a=1 if (w_ or x<rr) else .75
                         big_text(cr,540,y,[(fr(v*g,d),on)],124,a,s); big_text(cr,540,y+68,[(L[key_][1],False)],40,a)
         if t>=TE-.2:
             cr.rectangle(0,SY-75,W,150); cr.set_source_rgba(.70,.08,.12,.95*ramp(t,TE-.2,.15)); cr.fill()
@@ -227,7 +231,7 @@ if __name__=='__main__':
     elif c=='still':
         for s in sys.argv[3:]: cv2.imwrite(f'still_{float(s):05.1f}.jpg',frame(float(s)),[1,88])
     elif c=='planche':
-        ts=[1,4,R0+.5,R0+2,R0+4.3,R0+RD+4.3,R0+2*RD+4.6,TE+.8,TD+1.1,TD+2,TD+4.5,TW+2,TN+2.5]
+        ts=[0,1,R0+.3,RR[0]-.4,RR[0]+.8,RR[1]+.8,RR[2]+.8,TE+.8,TD+1.1,TD+2,TD+4.5,TW+2,TN+2.5]
         im=[cv2.resize(frame(x),(360,640),interpolation=cv2.INTER_AREA) for x in ts]; im+=[im[0]*0]*(14-len(im)); cv2.imwrite('planche.jpg',np.vstack([np.hstack(im[:7]),np.hstack(im[7:14])]),[1,88])
     elif c=='vid':
         t0=0 if sys.argv[3]=='0' else T/2; t1=T/2 if t0==0 else T; o=sys.argv[4]
@@ -236,10 +240,14 @@ if __name__=='__main__':
         p.stdin.close(); sys.exit(p.wait())
     elif c=='son':
         dep=float(sys.argv[5]) if len(sys.argv)>5 else 0
-        imp=[0]+[R0+i*RD+3.3 for i in range(3)]+[TD+1.5,TN]; cl=[R0+i*RD+1 for i in range(3)]+[TD+1.27]
-        f=f'[1:a]atrim={dep}:{dep+T},asetpts=PTS-STARTPTS,afade=t=in:d=0.2,afade=t=out:st={T-1.5}:d=1.5,volume=0.8[m];'
+        imp=[0]+RR+[TD+1.5,TN]; cl=[x+y for x,y in zip(RS,SP)]+[TD+1.27]; vo=[(VO[k],VT[k]) for k in VT if k in VO]
+        g=(.38,.45,1.1) if vo else (.8,.75,1.8)        # musique, impacts, clics : plus bas sous la voix
+        f=f'[1:a]atrim={dep}:{dep+T},asetpts=PTS-STARTPTS,afade=t=in:d=0.2,afade=t=out:st={T-1.5}:d=1.5,volume={g[0]}[m];'
         f+=f'[2:a]asplit={len(imp)}'+''.join(f'[i{k}]' for k in range(len(imp)))+f';[3:a]asplit={len(cl)}'+''.join(f'[c{k}]' for k in range(len(cl)))+';'
-        for k,x in enumerate(imp): f+=f'[i{k}]adelay={int(x*1000)}:all=1,volume=0.75[I{k}];'
-        for k,x in enumerate(cl): f+=f'[c{k}]adelay={int(x*1000)}:all=1,volume=1.8[C{k}];'
-        f+='[m]'+''.join(f'[I{k}]' for k in range(len(imp)))+''.join(f'[C{k}]' for k in range(len(cl)))+f'amix=inputs={1+len(imp)+len(cl)}:normalize=0,alimiter=limit=0.95[a]'
-        subprocess.check_call(['ffmpeg','-v','error','-y','-i',sys.argv[3],'-i','son/musique.wav','-i','son/impact.wav','-i','son/clic.wav','-filter_complex',f,'-map','0:v','-map','[a]','-c:v','copy','-c:a','aac','-b:a','192k','-t',str(T),'-movflags','+faststart',sys.argv[4]])
+        for k,x in enumerate(imp): f+=f'[i{k}]adelay={int(x*1000)}:all=1,volume={g[1]}[I{k}];'
+        for k,x in enumerate(cl): f+=f'[c{k}]adelay={int(x*1000)}:all=1,volume={g[2]}[C{k}];'
+        if vo:
+            f+=f'[4:a]loudnorm=I=-14:TP=-2,aresample=44100,aformat=channel_layouts=stereo,asplit={len(vo)}'+''.join(f'[v{k}]' for k in range(len(vo)))+';'
+            for k,((a,b),x) in enumerate(vo): f+=f'[v{k}]atrim={a}:{b},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st={b-a-.04}:d=0.04,adelay={int(x*1000)}:all=1[V{k}];'
+        f+='[m]'+''.join(f'[I{k}]' for k in range(len(imp)))+''.join(f'[C{k}]' for k in range(len(cl)))+''.join(f'[V{k}]' for k in range(len(vo)))+f'amix=inputs={1+len(imp)+len(cl)+len(vo)}:normalize=0,alimiter=limit=0.84:level=disabled[a]'
+        subprocess.check_call(['ffmpeg','-v','error','-y','-i',sys.argv[3],'-i','son/musique.wav','-i','son/impact.wav','-i','son/clic.wav']+(['-i',VX+'.mp3'] if vo else [])+['-filter_complex',f,'-map','0:v','-map','[a]','-c:v','copy','-c:a','aac','-b:a','192k','-t',str(T),'-movflags','+faststart',sys.argv[4]])
