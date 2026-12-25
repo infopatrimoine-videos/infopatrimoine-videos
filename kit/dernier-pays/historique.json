@@ -64,6 +64,18 @@
     "youtube": null
    },
    "note": "Sans photo : connecteur Unsplash en panne (503) ; YouTube refusé par Buffer : 1 publication YouTube par jour au maximum"
+  },
+  {
+   "num": 5,
+   "date": "2026-12-25",
+   "fichier": "neuronesat/dernier-pays/duel-05.mp4",
+   "titre": "Brésil ou Sénégal : qui disparaît ce soir ?",
+   "perdant": "sg",
+   "photo": null,
+   "musique_depart": 11,
+   "publie": false,
+   "ids_buffer": {},
+   "note": "Sans photo : connecteur Unsplash en panne (503)"
   }
  ]
 }
