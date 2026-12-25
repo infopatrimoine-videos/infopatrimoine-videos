@@ -343,8 +343,14 @@
    "musique": "Soundza « Light Travel Montage 2 » (nxogvisxmczu7a3fkzwr7dtg, généré par IA), départ à 12 s + clic cmw9slebp5klcmmztf0giiwag",
    "voix": "ElevenLabs Yann (dx2ORrUlXO5zZntMhZms), eleven_v4, 762 caractères, 381 crédits",
    "fichier": "neuronesat/2026-12-25_matin_corse.mp4",
-   "publie": false,
-   "ids_buffer": {}
+   "publie": true,
+   "ids_buffer": {
+    "asset": "6b2e0ceb1d8c8e1d2d303a34",
+    "tiktok": "6b2e0cf69150bd720a21252f",
+    "facebook": "6b2e0cf62b0a871074b3b62d",
+    "youtube": "6b2e0cf72b0a871074b3b62e"
+   },
+   "programme": "2026-12-25T08:00:00+01:00"
   }
  ],
  "idees_non_faites": [
