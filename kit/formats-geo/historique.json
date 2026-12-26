@@ -37,10 +37,19 @@
   {
    "format": "vraifaux",
    "num": 1,
-   "date": null,
+   "date": "2026-12-26",
    "fichier": "neuronesat/formats-geo/vraifaux-01.mp4",
-   "publie": false,
-   "ids_buffer": {}
+   "publie": true,
+   "ids_buffer": {
+    "tiktok": "6b2fbdf11190b2fe84092179",
+    "facebook": "6b2fbdf22b0a871074443a51",
+    "youtube": "6b2fbdf2b240e18b87f2967c",
+    "asset": "6b2fbde7514d5c2662e4ba77"
+   },
+   "creneau": "soir",
+   "programme": "2026-12-26T17:00:00+01:00",
+   "sources": [],
+   "musique_depart": null
   },
   {
    "format": "ville",
