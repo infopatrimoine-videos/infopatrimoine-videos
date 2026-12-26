@@ -1,4 +1,30 @@
 {
- "ordre": ["devine", "zoom", "grand", "vraifaux", "supprimait", "ville", "manquant", "trajet", "intrus", "frontiere", "zoom", "devine", "vraifaux", "grand", "ville", "supprimait", "trajet", "manquant", "frontiere", "intrus"],
- "dernier": {"position": 1, "format": "zoom", "date": "2026-12-25", "creneau": "soir"}
+ "ordre": [
+  "devine",
+  "zoom",
+  "grand",
+  "vraifaux",
+  "supprimait",
+  "ville",
+  "manquant",
+  "trajet",
+  "intrus",
+  "frontiere",
+  "zoom",
+  "devine",
+  "vraifaux",
+  "grand",
+  "ville",
+  "supprimait",
+  "trajet",
+  "manquant",
+  "frontiere",
+  "intrus"
+ ],
+ "dernier": {
+  "position": 2,
+  "format": "grand",
+  "date": "2026-12-26",
+  "creneau": "matin"
+ }
 }

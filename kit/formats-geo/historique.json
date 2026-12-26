@@ -20,10 +20,19 @@
   {
    "format": "grand",
    "num": 1,
-   "date": null,
+   "date": "2026-12-26",
    "fichier": "neuronesat/formats-geo/grand-01.mp4",
-   "publie": false,
-   "ids_buffer": {}
+   "publie": true,
+   "ids_buffer": {
+    "tiktok": "6b2f5b6873b72b98a4fcc2cb",
+    "facebook": "6b2f5b6a9150bd720a8e6f47",
+    "youtube": "6b2f5b6a3b7750b7eadccf1e",
+    "asset": "6b2f5b5fc070b81a60d39eb0"
+   },
+   "creneau": "matin",
+   "programme": "2026-12-26T08:00:00+01:00",
+   "sources": [],
+   "musique_depart": null
   },
   {
    "format": "vraifaux",
