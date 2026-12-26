@@ -90,9 +90,13 @@
    "photo": null,
    "musique_depart": 33,
    "voix": "Yann (ElevenLabs eleven_v4)",
-   "publie": false,
-   "ids_buffer": {},
-   "note": "Préparé le 25/12 : premier duel avec intro courte (1,5 s) et voix off. Sans photo : connecteur Unsplash en panne (503)"
+   "publie": true,
+   "ids_buffer": {
+    "tiktok": "6b2ff8829150bd720ac7f5b4",
+    "facebook": "6b2ff8829150bd720ac7f5c7",
+    "youtube": null
+   },
+   "note": "Préparé le 25/12 : premier duel avec intro courte (1,5 s) et voix off. Sans photo : connecteur Unsplash en panne (503) ; YouTube refusé par Buffer : 1 publication YouTube par jour au maximum"
   }
  ]
 }
