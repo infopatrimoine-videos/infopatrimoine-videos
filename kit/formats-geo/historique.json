@@ -54,10 +54,15 @@
   {
    "format": "ville",
    "num": 1,
-   "date": null,
+   "date": "2026-12-27",
    "fichier": "neuronesat/formats-geo/ville-01.mp4",
-   "publie": false,
-   "ids_buffer": {}
+   "publie": true,
+   "ids_buffer": {
+    "asset": "6b310f31d30e6972f31229ad",
+    "tiktok": "6b310f3dbdeb193644b5e0a1",
+    "facebook": "6b310f3ed03096894383f266",
+    "youtube": "6b310f3e7b4f623d926e9539"
+   }
   },
   {
    "format": "manquant",
