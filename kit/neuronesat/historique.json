@@ -351,6 +351,35 @@
     "youtube": "6b2e0cf72b0a871074b3b62e"
    },
    "programme": "2026-12-25T08:00:00+01:00"
+  },
+  {
+   "date": "2026-12-27",
+   "creneau": "matin",
+   "sujet": "Cuba",
+   "variante": "île supprimée (mer, rivage par inpainting), zoom sur le marais de Zapata, chouette géante fossile avec règle ; sans photos (connecteur Unsplash absent de la session)",
+   "themes": [
+    "plus grande île des Caraïbes, ≈ 1 250 km de long",
+    "≈ 9,7 millions d'habitants (ONEI, fin 2024)",
+    "colibri d'Elena, plus petit oiseau du monde, endémique",
+    "crocodile de Cuba, en danger critique, marais de Zapata",
+    "Ornimegalonyx, chouette géante fossile ≈ 1,1 m"
+   ],
+   "sources": [
+    "https://www.cia.gov/the-world-factbook/countries/cuba/",
+    "https://www.cubanet.org/?p=419650",
+    "https://www.audubon.org/magazine/get-know-bee-hummingbird-worlds-smallest-bird",
+    "https://www.guinnessworldrecords.com/world-records/smallest-bird",
+    "https://nationalzoo.si.edu/animals/cuban-crocodile",
+    "https://www.scientificamerican.com/article/saving-the-endangered-cuban-crocodile/",
+    "https://www.guinnessworldrecords.com/world-records/106540-largest-owl-ever",
+    "https://en.wikipedia.org/wiki/Ornimegalonyx"
+   ],
+   "photos_unsplash": [],
+   "musique": "Soundza « Sunny Island Reggae 1 » (r92g1lpvcnwkp2g7ljca6nvp, généré par IA), départ à 8 s + clic cmw9slebp5klcmmztf0giiwag",
+   "voix": "ElevenLabs Yann (dx2ORrUlXO5zZntMhZms), eleven_v4, 755 caractères, 377 crédits",
+   "fichier": "neuronesat/2026-12-27_matin_cuba.mp4",
+   "publie": false,
+   "ids_buffer": {}
   }
  ],
  "idees_non_faites": [
@@ -367,7 +396,6 @@
   "Détroit d'Ormuz",
   "Détroit de Malacca",
   "Bosphore",
-  "Cuba",
   "Antarctique",
   "Mer Caspienne",
   "Mer Noire",
