@@ -378,8 +378,14 @@
    "musique": "Soundza « Sunny Island Reggae 1 » (r92g1lpvcnwkp2g7ljca6nvp, généré par IA), départ à 8 s + clic cmw9slebp5klcmmztf0giiwag",
    "voix": "ElevenLabs Yann (dx2ORrUlXO5zZntMhZms), eleven_v4, 755 caractères, 377 crédits",
    "fichier": "neuronesat/2026-12-27_matin_cuba.mp4",
-   "publie": false,
-   "ids_buffer": {}
+   "publie": true,
+   "ids_buffer": {
+    "asset": "6b30adbb90bc669853575155",
+    "tiktok": "6b30adc4b240e18b87472483",
+    "facebook": "6b30adc537f76de5f0cb03bd",
+    "youtube": "6b30adc537f76de5f0cb03bf"
+   },
+   "programme": "2026-12-27T08:00:00+01:00"
   }
  ],
  "idees_non_faites": [
