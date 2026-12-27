@@ -97,6 +97,19 @@
     "youtube": null
    },
    "note": "Préparé le 25/12 : premier duel avec intro courte (1,5 s) et voix off. Sans photo : connecteur Unsplash en panne (503) ; YouTube refusé par Buffer : 1 publication YouTube par jour au maximum"
+  },
+  {
+   "num": 7,
+   "date": "2026-12-27",
+   "fichier": "neuronesat/dernier-pays/duel-07.mp4",
+   "titre": "Allemagne ou Suisse : qui disparaît ce soir ?",
+   "perdant": "sz",
+   "photo": null,
+   "musique_depart": 55,
+   "voix": "Yann (ElevenLabs eleven_v4)",
+   "publie": false,
+   "ids_buffer": {},
+   "note": "Sans photo : connecteur Unsplash absent de la session"
   }
  ]
 }
