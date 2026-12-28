@@ -67,10 +67,15 @@
   {
    "format": "manquant",
    "num": 1,
-   "date": null,
+   "date": "2026-12-28",
    "fichier": "neuronesat/formats-geo/manquant-01.mp4",
-   "publie": false,
-   "ids_buffer": {}
+   "publie": true,
+   "ids_buffer": {
+    "asset": "6b31fe3d0fc1afce0669c2d8",
+    "tiktok": "6b31fe49d04507edc8cc8fc9",
+    "facebook": "6b31fe49463a1e3678be22b0",
+    "youtube": "6b31fe4a65381f754b8eac83"
+   }
   },
   {
    "format": "trajet",
