@@ -124,9 +124,13 @@
    "photo": null,
    "musique_depart": 77,
    "voix": "Yann (ElevenLabs eleven_v4)",
-   "publie": false,
-   "ids_buffer": {},
-   "note": "Sans photo : connecteur Unsplash à reconnecter"
+   "publie": true,
+   "ids_buffer": {
+    "tiktok": "6b329bf926472f34b86e8551",
+    "facebook": "6b329bf961da62bb5d1d6084",
+    "youtube": null
+   },
+   "note": "Sans photo : connecteur Unsplash à reconnecter ; YouTube refusé par Buffer : 1 publication YouTube par jour au maximum"
   }
  ]
 }
