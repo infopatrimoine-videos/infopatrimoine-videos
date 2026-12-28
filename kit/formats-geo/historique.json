@@ -80,10 +80,16 @@
   {
    "format": "trajet",
    "num": 1,
-   "date": null,
+   "date": "2026-12-28",
    "fichier": "neuronesat/formats-geo/trajet-01.mp4",
-   "publie": false,
-   "ids_buffer": {}
+   "publie": true,
+   "ids_buffer": {
+    "asset": "6b3260b9b1f743590567806b",
+    "tiktok": "6b3260c508f19e7bb3fcc9f5",
+    "facebook": "6b3260c5f6a868c2c937e33b",
+    "youtube": "6b3260c6d281bb90e8625e3b"
+   },
+   "creneau": "soir"
   },
   {
    "format": "intrus",
