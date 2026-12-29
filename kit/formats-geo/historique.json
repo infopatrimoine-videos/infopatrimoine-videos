@@ -94,10 +94,16 @@
   {
    "format": "intrus",
    "num": 1,
-   "date": null,
+   "date": "2026-12-29",
    "fichier": "neuronesat/formats-geo/intrus-01.mp4",
-   "publie": false,
-   "ids_buffer": {}
+   "publie": true,
+   "ids_buffer": {
+    "tiktok": "6b334fba28d8733306ea15b9",
+    "facebook": "6b334fba2e0f5d2fa05b8295",
+    "youtube": null
+   },
+   "note": "YouTube refusé par Buffer le 29/12/2026 : limite quotidienne YouTube atteinte (0)",
+   "sources": []
   },
   {
    "format": "frontiere",
