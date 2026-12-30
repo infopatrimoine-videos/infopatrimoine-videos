@@ -21,6 +21,22 @@
     "facebook": "6b2d1abdf2806e55d404fabe",
     "youtube": "6b2d1abdb187c1e57cc24bd5"
    }
+  },
+  {
+   "num": 2,
+   "date": "2026-12-30",
+   "fichier": "neuronesat/devine-pays/devine-02.mp4",
+   "pays": [
+    "Espagne",
+    "Mexique",
+    "Thaïlande",
+    "Algérie",
+    "Bolivie",
+    "Malawi"
+   ],
+   "musique_depart": 30,
+   "publie": false,
+   "ids_buffer": {}
   }
  ]
 }
