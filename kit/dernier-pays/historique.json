@@ -148,6 +148,19 @@
     "youtube": null
    },
    "note": "Sans photo : connecteur Unsplash absent de la session ; YouTube refusé par Buffer : publication automatique YouTube indisponible avec l'offre gratuite"
+  },
+  {
+   "num": 10,
+   "date": "2026-12-30",
+   "fichier": "neuronesat/dernier-pays/duel-10.mp4",
+   "titre": "Côte d'Ivoire ou Canada : qui disparaît ce soir ?",
+   "perdant": "iv",
+   "photo": null,
+   "musique_depart": 27,
+   "voix": "Yann (ElevenLabs eleven_v4)",
+   "publie": false,
+   "ids_buffer": {},
+   "note": "Sans photo : connecteur Unsplash absent de la session"
   }
  ]
 }
