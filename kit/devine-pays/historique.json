@@ -35,8 +35,13 @@
     "Malawi"
    ],
    "musique_depart": 30,
-   "publie": false,
-   "ids_buffer": {}
+   "publie": true,
+   "ids_buffer": {
+    "asset": "6b35044f35c3e84956543b41",
+    "tiktok": "6b350459efeef029ca0df713",
+    "facebook": "6b3504596fcef7f14cf98718",
+    "youtube": "refusé par Buffer (publication automatique YouTube indisponible sur l'offre gratuite)"
+   }
   }
  ]
 }
