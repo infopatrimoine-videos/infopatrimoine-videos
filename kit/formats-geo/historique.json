@@ -118,6 +118,26 @@
     "youtube": null
    },
    "note": "YouTube refusé par Buffer le 29/12/2026 : publication automatique YouTube indisponible sur le plan gratuit"
+  },
+  {
+   "format": "zoom",
+   "num": 2,
+   "date": "2026-12-30",
+   "fichier": "neuronesat/formats-geo/zoom-02.mp4",
+   "pays": [
+    "GBR",
+    "MDG",
+    "CHL"
+   ],
+   "sources": [
+    "https://www.latlong.net/place/truro-cornwall-the-uk-28031.html",
+    "https://en.wikipedia.org/wiki/Mahajanga",
+    "https://en.wikipedia.org/wiki/Punta_Arenas"
+   ],
+   "musique_depart": 30,
+   "publie": false,
+   "ids_buffer": {},
+   "creneau": "matin"
   }
  ]
 }
