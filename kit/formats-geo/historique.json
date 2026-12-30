@@ -135,9 +135,15 @@
     "https://en.wikipedia.org/wiki/Punta_Arenas"
    ],
    "musique_depart": 30,
-   "publie": false,
-   "ids_buffer": {},
-   "creneau": "matin"
+   "publie": true,
+   "ids_buffer": {
+    "tiktok": "6b34a1d9ee76f8b08e551be2",
+    "facebook": "6b34a1d9ee76f8b08e551be3",
+    "asset": "6b34a1cf18d990040cb36591"
+   },
+   "creneau": "matin",
+   "programme": "2026-12-30T08:00:00+01:00",
+   "youtube": "refusé par Buffer (publication automatique YouTube indisponible sur l'offre gratuite)"
   }
  ]
 }
