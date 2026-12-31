@@ -165,6 +165,19 @@
     "youtube": null
    },
    "note": "Sans photo : connecteur Unsplash absent de la session ; YouTube refusé par Buffer : publication automatique YouTube indisponible avec l'offre gratuite"
+  },
+  {
+   "num": 11,
+   "date": "2026-12-31",
+   "fichier": "neuronesat/dernier-pays/duel-11.mp4",
+   "titre": "Vietnam ou Espagne : qui disparaît ce soir ?",
+   "perdant": "vm",
+   "photo": null,
+   "musique_depart": 49,
+   "voix": "Yann (ElevenLabs eleven_v4)",
+   "publie": false,
+   "ids_buffer": {},
+   "note": "Sans photo : connecteur Unsplash absent de la session"
   }
  ]
 }
