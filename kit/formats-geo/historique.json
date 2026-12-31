@@ -144,6 +144,26 @@
    "creneau": "matin",
    "programme": "2026-12-30T08:00:00+01:00",
    "youtube": "refusé par Buffer (publication automatique YouTube indisponible sur l'offre gratuite)"
+  },
+  {
+   "format": "vraifaux",
+   "num": 2,
+   "date": "2026-12-31",
+   "fichier": "neuronesat/formats-geo/vraifaux-02.mp4",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Canberra",
+    "https://en.wikipedia.org/wiki/White_Nile",
+    "https://en.wikipedia.org/wiki/Kagera_River",
+    "https://www.cia.gov/the-world-factbook/field/area/country-comparison",
+    "https://www.scientificamerican.com/article/africa-is-way-bigger-than-you-think/",
+    "https://www.nationalgeographic.com/travel/article/counterintuitive_geographic_fa",
+    "https://en.wikipedia.org/wiki/East_Thrace"
+   ],
+   "voix": "ElevenLabs Yann, eleven_v4, 1 génération (297 crédits)",
+   "musique_depart": 38,
+   "publie": false,
+   "ids_buffer": {},
+   "creneau": "matin"
   }
  ]
 }

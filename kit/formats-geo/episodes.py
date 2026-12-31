@@ -87,7 +87,7 @@ VOIX = {
    ["La capitale de l'Australie, c'est Sydney.", "Faux ! C'est Canberra."],
    ["Le Nil traverse l'équateur.", "Vrai ! Le Nil Blanc sort du lac Victoria, à cheval sur l'équateur."],
    ["Le Groenland est aussi grand que l'Afrique.", "Faux ! L'Afrique est environ quatorze fois plus grande."],
-   ["Rome est plus au nord que New York.", "Vrai ! D'un peu plus d'un degré."],
+   ["Rome est plus au nord que New York.", "Vrai ! Rome est à quarante et un virgule neuf degrés nord, New York à quarante virgule sept."],
    ["La Turquie est sur deux continents.", "Vrai ! Une petite partie est en Europe, à l'ouest du Bosphore."]],
    "Et toi, combien de bonnes réponses ? Dis-le en commentaire !"],
  ('frontiere', 1): [None, [
