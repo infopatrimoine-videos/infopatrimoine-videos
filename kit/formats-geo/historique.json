@@ -161,9 +161,15 @@
    ],
    "voix": "ElevenLabs Yann, eleven_v4, 1 génération (297 crédits)",
    "musique_depart": 38,
-   "publie": false,
-   "ids_buffer": {},
-   "creneau": "matin"
+   "publie": true,
+   "ids_buffer": {
+    "tiktok": "6b35f388066df54c82e95af9",
+    "facebook": "6b35f3892d966fc1e306be9f",
+    "asset": "6b35f37c2a84d7a27120dd7c"
+   },
+   "creneau": "matin",
+   "programme": "2026-12-31T08:00:00+01:00",
+   "youtube": "refusé par Buffer (publication automatique YouTube indisponible sur le plan Free)"
   }
  ]
 }
