@@ -175,9 +175,13 @@
    "photo": null,
    "musique_depart": 49,
    "voix": "Yann (ElevenLabs eleven_v4)",
-   "publie": false,
-   "ids_buffer": {},
-   "note": "Sans photo : connecteur Unsplash absent de la session"
+   "publie": true,
+   "ids_buffer": {
+    "tiktok": "6b3690f71ce30ac4b7979efd",
+    "facebook": "6b3690f75871fb99d5fb754b",
+    "youtube": null
+   },
+   "note": "Sans photo : connecteur Unsplash absent de la session ; YouTube refusé par Buffer : publication automatique YouTube indisponible avec l'offre gratuite"
   }
  ]
 }
