@@ -170,6 +170,29 @@
    "creneau": "matin",
    "programme": "2026-12-31T08:00:00+01:00",
    "youtube": "refusé par Buffer (publication automatique YouTube indisponible sur le plan Free)"
+  },
+  {
+   "format": "grand",
+   "num": 2,
+   "date": "2026-12-31",
+   "fichier": "neuronesat/formats-geo/grand-02.mp4",
+   "publie": true,
+   "ids_buffer": {
+    "tiktok": "6b3655c26fcef7f14c8b5d35",
+    "facebook": "6b3655c3897ea290661338fe",
+    "youtube": null,
+    "asset": "6b3655b94d8747557a19b39f"
+   },
+   "creneau": "soir",
+   "programme": "2026-12-31T17:00:00+01:00",
+   "sources": [
+    {
+     "fait": "Superficies totales World Factbook (CIA) : Royaume-Uni 243 610, Nouvelle-Zélande 268 838, Mongolie 1 564 116, Pérou 1 285 216, Islande 103 000, Cuba 110 860, Kazakhstan 2 724 900, Argentine 2 780 400 km²",
+     "lien": "https://relief.unboundmedicine.com/view/The-World-Factbook/563755/all/Area"
+    }
+   ],
+   "musique_depart": 38,
+   "note": "YouTube refusé par Buffer : publication automatique YouTube indisponible sur l'offre gratuite"
   }
  ]
 }
