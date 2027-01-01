@@ -226,8 +226,14 @@
     }
    ],
    "musique_depart": 12,
-   "publie": false,
-   "ids_buffer": {}
+   "publie": true,
+   "ids_buffer": {
+    "tiktok": "6b3744e51ce30ac4b7df23fc",
+    "facebook": "6b3744e64ded4d9c91caaeaa",
+    "youtube": null,
+    "asset": "6b3744da6e8ec2f4b15311f8"
+   },
+   "note": "YouTube refusé par Buffer : publication automatique YouTube indisponible sur l'offre gratuite"
   }
  ]
 }
