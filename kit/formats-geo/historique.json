@@ -193,6 +193,41 @@
    ],
    "musique_depart": 38,
    "note": "YouTube refusé par Buffer : publication automatique YouTube indisponible sur l'offre gratuite"
+  },
+  {
+   "format": "ville",
+   "num": 2,
+   "date": "2027-01-01",
+   "fichier": "neuronesat/formats-geo/ville-02.mp4",
+   "sources": [
+    {
+     "fait": "Palm Jumeirah, île artificielle en forme de palmier",
+     "lien": "https://m.esa.int/Applications/Observing_the_Earth/Earth_from_Space_Dubai_s_man-made_wonders"
+    },
+    {
+     "fait": "Las Vegas, casinos dans le désert des Mojaves",
+     "lien": "https://en.wikipedia.org/wiki/Las_Vegas_Valley"
+    },
+    {
+     "fait": "« Tous les chemins mènent à Rome »",
+     "lien": "https://en.wikipedia.org/wiki/All_roads_lead_to_Rome"
+    },
+    {
+     "fait": "Chicago au bord du lac Michigan",
+     "lien": "https://www.ebsco.com/research-starters/geography-and-cartography/chicago-illinois"
+    },
+    {
+     "fait": "Le Caire traversé par le Nil",
+     "lien": "https://www.ebsco.com/research-starters/geography-and-cartography/cairo-egypt"
+    },
+    {
+     "fait": "Milan, capitale de la mode en Italie",
+     "lien": "https://en.wikipedia.org/wiki/Fashion_in_Milan"
+    }
+   ],
+   "musique_depart": 12,
+   "publie": false,
+   "ids_buffer": {}
   }
  ]
 }
