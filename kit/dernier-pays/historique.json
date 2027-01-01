@@ -182,6 +182,19 @@
     "youtube": null
    },
    "note": "Sans photo : connecteur Unsplash absent de la session ; YouTube refusé par Buffer : publication automatique YouTube indisponible avec l'offre gratuite"
+  },
+  {
+   "num": 12,
+   "date": "2027-01-01",
+   "fichier": "neuronesat/dernier-pays/duel-12.mp4",
+   "titre": "Égypte ou Kenya : qui disparaît ce soir ?",
+   "perdant": "eg",
+   "photo": null,
+   "musique_depart": 71,
+   "voix": "Yann (ElevenLabs eleven_v4)",
+   "publie": false,
+   "ids_buffer": {},
+   "note": "Sans photo : connecteur Unsplash absent de la session"
   }
  ]
 }
