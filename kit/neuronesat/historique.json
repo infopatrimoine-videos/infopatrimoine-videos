@@ -386,10 +386,58 @@
     "youtube": "6b30adc537f76de5f0cb03bf"
    },
    "programme": "2026-12-27T08:00:00+01:00"
+  },
+  {
+   "date": "2027-01-01",
+   "creneau": "soir",
+   "sujet": "Grande-Bretagne",
+   "variante": "île supprimée (mer, rivage par inpainting) + carte corrigée en latitude (x × cos 54,5°) + marées de la Severn, tunnel sous la Manche qui débouche en mer, Côte jurassique, Doggerland (contour approximatif) ; sans photos (connecteur Unsplash absent de la session)",
+   "themes": [
+    "superficie et population",
+    "marées de l'estuaire de la Severn",
+    "tunnel sous la Manche",
+    "Côte jurassique (UNESCO)",
+    "Doggerland et tsunami de Storegga"
+   ],
+   "sources": [
+    {
+     "fait": "209 331 km², 9e île du monde, plus grande île d'Europe",
+     "lien": "https://en.wikipedia.org/wiki/Great_Britain"
+    },
+    {
+     "fait": "Population mi-2025 : Angleterre 58 834 800, Écosse 5 545 500, pays de Galles 3 175 200 → ≈ 67,6 millions (calcul)",
+     "lien": "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/annualmidyearpopulationestimates/latest"
+    },
+    {
+     "fait": "Severn : marnage de 14 m, 2e du monde",
+     "lien": "https://rspb.org.uk/helping-nature/what-we-do/influence-government-and-business/casework/the-severn-estuary"
+    },
+    {
+     "fait": "Severn : 2e plus fort marnage du monde (Ramsar)",
+     "lien": "https://rsis.ramsar.org/ris/67"
+    },
+    {
+     "fait": "Tunnel sous la Manche : 50,5 km dont 37 km sous la mer",
+     "lien": "https://www.getlinkgroup.com/uk/the-channel-tunnel/"
+    },
+    {
+     "fait": "Côte jurassique : 155 km, ≈ 185 millions d'années, UNESCO 2001",
+     "lien": "https://whc.unesco.org/en/list/1029"
+    },
+    {
+     "fait": "Doggerland, séparation vers 8 200 ans, tsunami de Storegga, archipel disparu vers 7 000 ans",
+     "lien": "https://www.livescience.com/the-real-brexit-how-britain-became-an-island"
+    }
+   ],
+   "photos_unsplash": [],
+   "musique": "Soundza « Light Tutorial Marimba Background 5 » (e3q10nj2u15wq1x8gn7imyun, généré par IA), départ à 14 s + clic cmw9slebp5klcmmztf0giiwag",
+   "voix": "ElevenLabs Yann (dx2ORrUlXO5zZntMhZms), eleven_v4, 1 génération, 887 caractères",
+   "fichier": "neuronesat/2027-01-01_soir_grande-bretagne.mp4",
+   "publie": false,
+   "ids_buffer": {}
   }
  ],
  "idees_non_faites": [
-  "Grande-Bretagne",
   "Italie",
   "Japon",
   "Groenland (calotte)",
