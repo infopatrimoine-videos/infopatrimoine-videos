@@ -433,8 +433,14 @@
    "musique": "Soundza « Light Tutorial Marimba Background 5 » (e3q10nj2u15wq1x8gn7imyun, généré par IA), départ à 14 s + clic cmw9slebp5klcmmztf0giiwag",
    "voix": "ElevenLabs Yann (dx2ORrUlXO5zZntMhZms), eleven_v4, 1 génération, 887 caractères",
    "fichier": "neuronesat/2027-01-01_soir_grande-bretagne.mp4",
-   "publie": false,
-   "ids_buffer": {}
+   "publie": true,
+   "ids_buffer": {
+    "asset": "6b37a87572f9a1108d013556",
+    "tiktok": "6b37a8825871fb99d56bc719",
+    "facebook": "6b37a883392b2fb2d3b31acc",
+    "youtube": null
+   },
+   "publication": "programmée le 01/01/2027 à 17:00 (TikTok, Facebook) ; YouTube refusé par Buffer (publication automatique YouTube indisponible sur le plan gratuit)"
   }
  ],
  "idees_non_faites": [
