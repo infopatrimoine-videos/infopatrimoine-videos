@@ -255,6 +255,24 @@
     "youtube": null
    },
    "remarque": "YouTube refusé par Buffer : publication automatique YouTube indisponible sur le plan gratuit"
+  },
+  {
+   "format": "manquant",
+   "num": 2,
+   "date": "2027-01-02",
+   "fichier": "neuronesat/formats-geo/manquant-02.mp4",
+   "pays": [
+    "ITA",
+    "BRA",
+    "POL",
+    "THA",
+    "TZA",
+    "PRY"
+   ],
+   "sources": [],
+   "musique_depart": 41,
+   "publie": false,
+   "ids_buffer": {}
   }
  ]
 }
