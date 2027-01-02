@@ -271,8 +271,14 @@
    ],
    "sources": [],
    "musique_depart": 41,
-   "publie": false,
-   "ids_buffer": {}
+   "publie": true,
+   "ids_buffer": {
+    "asset": "6b38f9176e8ec2f4b155d58f",
+    "tiktok": "6b38f9236f411e80c71105f5",
+    "facebook": "6b38f92457624d7ef75593bc",
+    "youtube": null,
+    "youtube_erreur": "Buffer Free : publication automatique YouTube indisponible"
+   }
   }
  ]
 }
