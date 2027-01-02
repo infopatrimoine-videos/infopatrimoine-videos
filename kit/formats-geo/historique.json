@@ -247,8 +247,14 @@
     "https://www.rexby.com/wandertherapy/t/how-to-get-to-ushuaia-and-tierra-del-fuego-by-car"
    ],
    "musique_depart": 30,
-   "publie": false,
-   "ids_buffer": {}
+   "publie": true,
+   "ids_buffer": {
+    "asset": "6b3896744d8747557a1d590a",
+    "tiktok": "6b38967e6f411e80c7e3e2d6",
+    "facebook": "6b38967f4ded4d9c915c3126",
+    "youtube": null
+   },
+   "remarque": "YouTube refusé par Buffer : publication automatique YouTube indisponible sur le plan gratuit"
   }
  ]
 }
