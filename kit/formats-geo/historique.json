@@ -234,6 +234,21 @@
     "asset": "6b3744da6e8ec2f4b15311f8"
    },
    "note": "YouTube refusé par Buffer : publication automatique YouTube indisponible sur l'offre gratuite"
+  },
+  {
+   "format": "trajet",
+   "num": 2,
+   "date": "2027-01-02",
+   "creneau": "matin",
+   "fichier": "neuronesat/formats-geo/trajet-02.mp4",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Dari%C3%A9n_Gap",
+    "https://en.wikipedia.org/wiki/Primera_Angostura",
+    "https://www.rexby.com/wandertherapy/t/how-to-get-to-ushuaia-and-tierra-del-fuego-by-car"
+   ],
+   "musique_depart": 30,
+   "publie": false,
+   "ids_buffer": {}
   }
  ]
 }
